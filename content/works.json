@@ -226,7 +226,9 @@
       "live": "https://www.indoqat.com/"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/indoqat/cover.webp"
+    ]
   },
   {
     "slug": "sarmad",
@@ -373,7 +375,9 @@
       "source": "https://github.com/0omarahmed73/UNSAzkar"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/uns/cover.webp"
+    ]
   },
   {
     "slug": "mashhad",
@@ -392,6 +396,9 @@
       "source": "https://github.com/0omarahmed73/Mashhad"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/mashhad/cover.webp",
+      "/works/mashhad/splash.webp"
+    ]
   }
 ]
