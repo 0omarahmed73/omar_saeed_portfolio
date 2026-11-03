@@ -75,16 +75,25 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .footer-enter { display: inline-flex; align-items: baseline; gap: .3em; text-decoration: none; font-size: clamp(38px, 6vw, 72px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
 .footer-enter b { color: var(--star); font-weight: 300; margin-left: .2em; }
 .footer-enter:hover .outline { -webkit-text-stroke-color: var(--moon); }
-.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-.footer-row > img { width: 56px; height: auto; }
-.footer-row p { margin: 0; color: var(--sky); font-size: 13px; line-height: 1.8; font-weight: 300; }
-.footer-talk { border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14px; text-decoration: none; }
-/* Keep the CV button and the conversation link on the right; on narrow screens, where they wrap, centre them on their own line. */
-.footer-cta > .pill, .footer-talk { margin-left: auto; }
-@media (max-width: 760px) { .footer-cta > .pill, .footer-talk { margin: 16px auto 0; } }
-.footer-talk span { color: var(--star); margin-left: 20px; }
-.footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.footer-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.footer-actions .pill { gap: 12px; }
+.footer-actions .pill span { color: var(--star); }
+.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 18px; }
+.footer-brand img { width: 56px; height: auto; flex: none; }
+.footer-brand p { margin: 0; color: var(--sky); font-size: 13px; line-height: 1.8; font-weight: 300; }
+.footer-links { display: flex; gap: 8px 28px; flex-wrap: wrap; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
 .footer-links a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+/* Phones: one left edge for everything; the two actions stack full width as a primary + secondary pair. */
+@media (max-width: 760px) {
+  .site-footer .wrap { padding-block: 64px 32px; gap: 40px; }
+  .footer-cta { flex-direction: column; align-items: stretch; gap: 28px; }
+  .footer-enter { align-self: flex-start; }
+  .footer-actions { flex-direction: column; gap: 12px; }
+  .footer-actions .pill { justify-content: center; min-height: 52px; font-size: 15px; }
+  .footer-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .footer-base { flex-direction: column; gap: 8px; }
+}
 .footer-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--sky); border-top: 1px solid var(--cobalt); padding-top: 22px; }
 .footer-base .mono b { color: var(--star); font-weight: 400; }
 

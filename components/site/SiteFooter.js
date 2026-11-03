@@ -8,18 +8,21 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer-cta">
           <Link href="/gallery" className="footer-enter">Enter the <i className="outline">gallery</i><b aria-hidden="true">→</b></Link>
-          <a href={cvUrl} className="pill pill-solid">Download CV</a>
+          <div className="footer-actions">
+            <a href={cvUrl} className="pill pill-solid">Download CV</a>
+            <a href={`mailto:${contact.email}`} className="pill">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div className="footer-row">
-          <img src="/brand/code-eye-ivory.svg" alt="" width="56" height="38" />
-          <p>Odoo and full stack web developer.<br />Cairo, Egypt.</p>
-          <a className="footer-talk" href={`mailto:${contact.email}`}>Start a conversation <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="footer-links">
-          <a href={`mailto:${contact.email}`}>Email</a>
-          <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div className="footer-brand">
+            <img src="/brand/code-eye-ivory.svg" alt="" width="56" height="38" />
+            <p>Odoo and full stack web developer.<br />Cairo, Egypt.</p>
+          </div>
+          <nav className="footer-links" aria-label="Elsewhere">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
         </div>
         <div className="footer-base">
           <span className="mono"><b>while</b> (true) {'{'} learn(); build(); ship(); {'}'}</span>
