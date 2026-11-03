@@ -62,7 +62,7 @@ Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and t
 
 ### 4.1 Hero: the code eye, built in four beats
 
-- **On load:** the code eye large in the center (ivory on espresso) with its copper cursor blinking twice, then resting. Name beneath: "Omar A. Saeed · عمر أ. سعيد", role line "Odoo · Full Stack Web Developer". A scroll cue.
+- **On load:** the code eye large in the center (starlight on night blue) with its copper cursor blinking twice, then resting. Name beneath: "Omar A. Saeed · عمر أ. سعيد", role line "Odoo · Full Stack Web Developer". A scroll cue.
 - **On scroll** (pinned, about 300vh desktop / 250vh mobile, GSAP ScrollTrigger with `scrub`), the mark is rebuilt in four beats, each with a one-line caption:
   1. The **O** draws as a ring.
   2. The brackets **‹ ›** slide in around it.
@@ -74,7 +74,7 @@ Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and t
 
 ### 4.2 The code line
 
-After the hero, the cursor extends into a thin papyrus line (the copper cursor as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends at the footer's "Enter the gallery" link.
+After the hero, the cursor extends into a thin starlight line (the copper cursor as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends at the footer's "Enter the gallery" link.
 
 ### 4.3 About me
 
@@ -108,7 +108,7 @@ After the hero, the cursor extends into a thin papyrus line (the copper cursor a
 
 ### 5.3 Frame and plaque
 
-- **Frame:** a dark wood (`--frame`) museum frame with a papyrus mat, holding the project's cover screenshot (WebP, lazy-loaded, fixed aspect ratio per frame to avoid layout shift). Larger works (MOC, Etatwir, TAIF, WASHIJ) hang in larger frames.
+- **Frame:** a dark wood (`--frame`) museum frame with a starlight mat, holding the project's cover screenshot (WebP, lazy-loaded, fixed aspect ratio per frame to avoid layout shift). Larger works (MOC, Etatwir, TAIF, WASHIJ) hang in larger frames.
 - **Plaque** (beside the frame): English title, Arabic title, year, client, "Medium:" tech stack, one-line description. Real text, readable at a glance.
 
 ### 5.4 Stepping closer
@@ -174,7 +174,7 @@ All works move from the positional arrays in `lib/data.js` into one file, `conte
 6. **Photo** for About me, and the About me text (a draft will be proposed for him to edit).
 7. Confirmation of the hero captions in 4.1.
 
-Until screenshots arrive, frames show a papyrus placeholder with the work's title, so the corridor can be built and tested.
+Until screenshots arrive, frames show a starlight placeholder with the work's title, so the corridor can be built and tested.
 
 ## 10. Testing
 

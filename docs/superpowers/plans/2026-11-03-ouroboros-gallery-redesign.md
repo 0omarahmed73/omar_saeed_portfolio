@@ -19,13 +19,13 @@
 - Site language is English with Arabic accents; Arabic runs get `lang="ar" dir="rtl"`.
 - Copy: never invent facts. Empty optional fields (`year`, `titleAr`, `role`) are hidden, never shown as placeholders on the live site.
 - Every animation honors `prefers-reduced-motion: reduce`.
-- WCAG 2.2 AA: papyrus/sand text on espresso; red ochre only on papyrus.
+- WCAG 2.2 AA: starlight/sky text on night blue; red ochre only on starlight plaques.
 - Performance: `/` under 200 KB JS gzipped excluding fonts; Three.js loads only on `/gallery`, after first paint.
 - Do not push. Commit on `redesign/ouroboros-gallery`.
 
 ## Review Focus
 
-1. **A work with no screenshots yet** (most private client systems at first): its frame must show a papyrus placeholder with the title, never a broken image. Pinned in Task 1 (`frameImage`) and Task 6.
+1. **A work with no screenshots yet** (most private client systems at first): its frame must show a starlight placeholder with the title, never a broken image. Pinned in Task 1 (`frameImage`) and Task 6.
 2. **Missing optional data** (`year: null`, `titleAr: ""`, `role: ""`): plaque and work page show only the fields that exist, with no empty labels. Pinned in Task 1 (`plaqueFields`).
 3. **A stale or corrupted saved corridor position** (old tab, hand-edited storage, `"abc"`, `7`): Back must land in a valid spot, not throw or jump past the end. Pinned in Task 2 (`readPosition`).
 4. **An unknown work URL** (`/gallery/not-a-work`, a typo in a shared link): must return the 404 page, not a crash or an empty page. Pinned in Task 8.
@@ -187,10 +187,10 @@ test('frameImage returns null without images and an 800 variant with', () => {
 
 - [ ] **Step 1:** Read `node_modules/next/dist/docs/` guides for layouts, `next/font`, metadata and app icons (run `npm install` first if `node_modules` is missing).
 - [ ] **Step 2:** Make the deletions and moves above; `app/page.js` temporarily renders only `<main id="main"></main>`.
-- [ ] **Step 3:** Rewrite `app/globals.css`: tokens, `html{background:var(--espresso);color-scheme:dark}`, body in `--f-sans` and papyrus, `a:focus-visible,button:focus-visible{outline:2px solid var(--gold-ochre);outline-offset:4px}`, a skip link class, and `@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}`.
+- [ ] **Step 3:** Rewrite `app/globals.css`: tokens, `html{background:var(--night);color-scheme:dark}`, body in `--f-sans` and papyrus, `a:focus-visible,button:focus-visible{outline:2px solid var(--moon);outline-offset:4px}`, a skip link class, and `@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}`.
 - [ ] **Step 4:** Update `app/layout.js`: fonts, `metadata` (`title: 'Omar A. Saeed — Odoo & Full Stack Developer'`, description from `portfolio.profile.sub`), `<html lang="en">`, skip link to `#main`, `<TopBar/>`, `<SmoothScroll>{children}</SmoothScroll>`, `<CommandPalette/>`.
 - [ ] **Step 5: Verify** `npm run build` succeeds and `grep -rn "atlas\|Atlas\|Anubis\|Orrery\|Network" app components lib` prints nothing.
-- [ ] **Step 6: Verify** in headless Chrome at 1440 and 390 px: espresso background, cream mark in the top bar, no console errors (`google-chrome --headless=new --screenshot` against `npm run start`).
+- [ ] **Step 6: Verify** in headless Chrome at 1440 and 390 px: night-blue background, starlight mark in the top bar, no console errors (`google-chrome --headless=new --screenshot` against `npm run start`).
 - [ ] **Step 7: Commit** `git commit -m "feat: espresso brand foundation; remove Atlas"`
 
 ---
@@ -243,9 +243,9 @@ test('frameImage returns null without images and an 800 variant with', () => {
 
 - [ ] **Step 1:** Read the Next.js 16 guide for pages and `metadata` in `node_modules/next/dist/docs/`.
 - [ ] **Step 2:** `app/gallery/page.js` (server): `metadata.title = 'The Collected Works — Omar A. Saeed'`; renders the entrance (title "The Collected Works · الأعمال", three hall links), `<Corridor/>`, and `<WorkList/>` (Task 7).
-- [ ] **Step 3:** `<Corridor/>`: pinned section; vertical scroll maps to `translateX(-progress * (layout.length - viewportW))` of the track via ScrollTrigger; perspective floor and ceiling as CSS-transformed elements in `--espresso-deep`/`--coffee`; `<HallSign/>` at each `layout.halls[i].x`; frames at `items[i].x`. On mount, `readPosition(sessionStorage)` and scroll to it if not null.
-- [ ] **Step 4:** `<Frame/>`: an `<a href="/gallery/<slug>">` in `--frame` wood with a papyrus mat; `<img>` from `frameImage` with `srcSet` (800w/1600w), fixed aspect ratio 16 / 10, `loading="lazy"`, `alt` = `"<title> — <summary>"`; when `frameImage` is null, a papyrus placeholder showing the title. On click: `savePosition(sessionStorage, progress)`, a 350 ms scale-toward-centre + hall dim, then `router.push`. Reduced motion: navigate immediately.
-- [ ] **Step 5:** `<Plaque/>`: papyrus card with title, `titleAr` (only if set, `lang="ar" dir="rtl"`), then `plaqueFields` rows, then `summary`.
+- [ ] **Step 3:** `<Corridor/>`: pinned section; vertical scroll maps to `translateX(-progress * (layout.length - viewportW))` of the track via ScrollTrigger; perspective floor and ceiling as CSS-transformed elements in `--night-deep`/`--cobalt`; `<HallSign/>` at each `layout.halls[i].x`; frames at `items[i].x`. On mount, `readPosition(sessionStorage)` and scroll to it if not null.
+- [ ] **Step 4:** `<Frame/>`: an `<a href="/gallery/<slug>">` in `--frame` wood with a starlight mat; `<img>` from `frameImage` with `srcSet` (800w/1600w), fixed aspect ratio 16 / 10, `loading="lazy"`, `alt` = `"<title> — <summary>"`; when `frameImage` is null, a starlight placeholder showing the title. On click: `savePosition(sessionStorage, progress)`, a 350 ms scale-toward-centre + hall dim, then `router.push`. Reduced motion: navigate immediately.
+- [ ] **Step 5:** `<Plaque/>`: starlight card with title, `titleAr` (only if set, `lang="ar" dir="rtl"`), then `plaqueFields` rows, then `summary`.
 - [ ] **Step 6:** `<FloorPlan/>`: fixed bottom bar with one button per hall (`aria-current` on `hallAtProgress`); click scrolls to that hall's start.
 - [ ] **Step 7:** Keyboard: frames are in DOM order by hall; `ArrowRight`/`ArrowLeft` while a frame has focus moves focus to the next/previous frame and scrolls it into view.
 - [ ] **Step 8: Verify** screenshots at the entrance and inside each hall (1440 px), a frame with and without an image, keyboard focus ring visible on a frame.
@@ -276,7 +276,7 @@ test('frameImage returns null without images and an 800 variant with', () => {
 
 - [ ] **Step 1:** Read the Next.js 16 guides for dynamic routes, `generateStaticParams`, `dynamicParams`, `generateMetadata` and `notFound`.
 - [ ] **Step 2:** Implement the page per spec §6: `generateStaticParams` from `allSlugs()`; `dynamicParams = false`; `generateMetadata` with title, `summary` and the cover as Open Graph image; header "← Back to the gallery" linking to `/gallery` (the corridor restores its saved position); hall label; `<Screenshots/>` (cover first, click opens a full-size view with Escape to close); description; plaque; link buttons only for present links (`live` "Visit live site ↗", `source` "Source code ↗", `apk` "Download APK ↗"); prev/next within the hall from `getNeighbours`.
-- [ ] **Step 3:** `app/not-found.js`: espresso page, cream mark, "This room is empty." and links to `/` and `/gallery`.
+- [ ] **Step 3:** `app/not-found.js`: night-blue page, cream mark, "This room is empty." and links to `/` and `/gallery`.
 - [ ] **Step 4: Verify** `npm run build` lists 18 `/gallery/[slug]` pages; `npm run start` then `curl -s -o /dev/null -w "%{http_code}" localhost:3000/gallery/not-a-work` prints `404`; `/gallery/sarmad` returns 200 and contains "Visit live site".
 - [ ] **Step 5: Verify** Back restore: headless run scrolls `/gallery` to a hall III frame, clicks it, goes back, and the floor plan's `aria-current` is still hall III.
 - [ ] **Step 6: Commit** `git commit -m "feat: static work pages and branded 404"`
