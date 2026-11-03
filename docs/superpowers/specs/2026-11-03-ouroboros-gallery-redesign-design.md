@@ -1,6 +1,6 @@
 # Portfolio redesign: Eye mark brand + museum gallery
 
-> **Revision (2026-11-03):** the Ouroboros snake mark was replaced by the **eye mark** (an almond eye with a brow and a Horus-style drop; the iris is the letter O with ع inside; the kohl line ends in a copper node). The link between O and ع is visual only: the site makes no claim about the letters' historical origin. File names keep "ouroboros" for history.
+> **Revision (2026-11-03):** the mark is now the **code eye** `‹ O ›`: two code brackets form the eye's corners, the letter O is the iris, and a copper cursor sits beneath. It replaced the Ouroboros snake and then an almond eye. The mark makes no claim about letter history. File names keep "ouroboros" for history.
 
 **Date:** 2026-11-03
 **Owner:** Omar A. Saeed
@@ -8,7 +8,7 @@
 
 ## 1. Goal
 
-Rebuild the portfolio around the new personal brand (the eye mark: O as the iris, ع inside it) and show Omar's work as a walk-through museum.
+Rebuild the portfolio around the new personal brand (the code eye `‹ O ›`: brackets as the eye, O as the iris, a copper cursor beneath) and show Omar's work as a walk-through museum.
 
 In the first five seconds a visitor should feel: **this person is creative, this person is serious, this is different.**
 
@@ -39,12 +39,12 @@ The whole site is one warm espresso-brown world (chosen by Omar over a light hom
 | `--papyrus` | `#EFE6D2` | Body text, the mark (cream version), museum plaques and hall signs |
 | `--sand` | `#D4C5AC` | Secondary text on brown |
 | `--gold-ochre` | `#E0A86A` | One accent per view: links on hover, labels |
-| `--copper` | `#C98652` | The mark's node, the kohl-line node, thin rules in lockups |
+| `--copper` | `#C98652` | The mark's cursor, the code line's cursor, thin rules in lockups |
 | `--ochre` | `#B5452C` | Accent on papyrus only (plaque and sign numbers); too dark for text on brown |
 | `--stone` | `#4A443C` | Secondary text on papyrus plaques |
 
 - **Type:** Alexandria (Arabic + Latin; 300 / 400 / 600) and JetBrains Mono (code accents), both self-hosted through `next/font/google`.
-- **Logo:** the eye-mark SVGs from the brand kit (`logo/final/svg/`: `eye-ivory.svg` on espresso, `eye-espresso.svg` on ivory, `compact-*.svg` = O + ع only for 48 px and below), copied into `public/brand/`. The favicon set (compact mark) replaces `app/icon.svg`.
+- **Logo:** the code-eye SVGs from the brand kit (`logo/final/svg/`: `code-eye-ivory.svg` on espresso, `code-eye-espresso.svg` on ivory, `code-eye-small-*.svg` with heavier strokes for 32 px and below), copied into `public/brand/`. The favicon set (small variant) replaces `app/icon.svg`.
 - **Voice:** calm and exact. One code line is used as a signature: `while (true) { learn(); build(); ship(); }`.
 
 ## 3. Information architecture
@@ -59,21 +59,21 @@ Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and t
 
 ## 4. Homepage `/`
 
-### 4.1 Hero: the eye and the two-letters story
+### 4.1 Hero: the code eye, built in four beats
 
-- **On load:** the eye mark large in the center (ivory on espresso); the kohl line draws itself once from the eye's corner to its copper node. Name beneath: "Omar A. Saeed · عمر أ. سعيد", role line "Odoo · Full Stack Web Developer". A scroll cue.
-- **On scroll** (pinned, about 300vh desktop / 250vh mobile, driven by GSAP ScrollTrigger with `scrub`), four beats, each with a one-line caption. The link between the letters is shown, never claimed as history:
-  1. A single **O** drawn as a ring.
-  2. A single **ع** drawn in the same stroke.
-  3. The ع settles **inside** the O: the compact mark.
-  4. The eye (lids, brow, drop) draws **around** them, and the kohl line extends past the copper node into a single line that continues down the page.
-- Captions (draft, to confirm): "O — for Omar." / "ع — for عمر." / "Two alphabets, one mark." / "An eye for systems, and for detail."
-- **Drawing:** SVG strokes revealed with `stroke-dashoffset` and the ع/O moved with transforms; no path morphing is needed, so no morph plugin.
-- **Reduced motion:** no pin. The four beats render as a static row of four small drawings with their captions, followed by the full mark.
+- **On load:** the code eye large in the center (ivory on espresso) with its copper cursor blinking twice, then resting. Name beneath: "Omar A. Saeed · عمر أ. سعيد", role line "Odoo · Full Stack Web Developer". A scroll cue.
+- **On scroll** (pinned, about 300vh desktop / 250vh mobile, GSAP ScrollTrigger with `scrub`), the mark is rebuilt in four beats, each with a one-line caption:
+  1. The **O** draws as a ring.
+  2. The brackets **‹ ›** slide in around it.
+  3. The **cursor** appears beneath.
+  4. Together they read as an **eye**; the cursor extends into a single line that continues down the page.
+- Captions (draft, to confirm): "O — for Omar." / "‹ › — code is how I build." / "_ — always the next line." / "An eye for systems, and for detail."
+- **Drawing:** strokes revealed with `stroke-dashoffset`, brackets and cursor moved with transforms; no path morphing.
+- **Reduced motion:** no pin, no blink. The four beats render as a static row of four small drawings with captions, followed by the full mark.
 
-### 4.2 The kohl line
+### 4.2 The code line
 
-After the hero, the kohl line becomes a thin papyrus line (with the copper node as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends at the footer's "Enter the gallery" link.
+After the hero, the cursor extends into a thin papyrus line (the copper cursor as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends at the footer's "Enter the gallery" link.
 
 ### 4.3 About me
 
@@ -159,7 +159,7 @@ All works move from the positional arrays in `lib/data.js` into one file, `conte
 - **Stack:** stays on Next.js 16 (App Router), React 18, GSAP + ScrollTrigger, Lenis, Three.js, Tailwind. Per `AGENTS.md`, read the Next.js 16 docs in `node_modules/next/dist/docs/` before writing routing or metadata code.
 - **No new runtime dependencies.** Screenshot capture during development uses headless Chrome already on the machine (a dev-only script, not shipped).
 - **Removed:** `components/atlas/*`, `components/Network.js`, `components/Splash.js`, `app/atlas.css`, `app/pantheon.css`, `app/splash.css`, `public/atlas/*` (including `atlas.glb`), the Atlas/Anubis CC BY credit, and the Cormorant / Instrument Sans / Bricolage / Inter fonts. `prototypes/pantheon/` is kept as history but excluded from the build (it already is).
-- **Client vs server:** pages are server components; the hero, kohl line, corridor and WebGL layer are client components loaded with `dynamic()` where they are heavy (Three.js only on `/gallery`).
+- **Client vs server:** pages are server components; the hero, code line, corridor and WebGL layer are client components loaded with `dynamic()` where they are heavy (Three.js only on `/gallery`).
 - **Performance budget:** homepage under 200 KB JS gzipped excluding fonts; gallery initial load without Three.js, Three.js chunk loaded after first paint; Lighthouse performance ≥ 85 on mobile for `/` and `/gallery`.
 - **Accessibility:** WCAG 2.2 AA contrast (papyrus and sand text on espresso; red ochre only on papyrus, never as text on brown), visible focus, skip link to "All works", `prefers-reduced-motion` honored everywhere, all images with alt text from the work title and a short description.
 
@@ -186,7 +186,7 @@ Until screenshots arrive, frames show a papyrus placeholder with the work's titl
 ## 11. Delivery phases
 
 1. **Foundation:** brand tokens, fonts, logo/favicons, layout and top bar; remove Atlas code and assets; `works.json` + `halls.json` + loader.
-2. **Homepage:** hero story, kohl line, About me, footer.
+2. **Homepage:** hero story, code line, About me, footer.
 3. **Gallery DOM corridor:** halls, frames, plaques, entrance, floor plan, mobile and plain list.
 4. **Work pages:** static generation, screenshots, navigation, position restore.
 5. **WebGL atmosphere layer** with fallbacks.
