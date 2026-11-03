@@ -6,6 +6,7 @@ import TopBar from '@/components/site/TopBar';
 import SmoothScroll from '@/components/site/SmoothScroll';
 import CommandPalette from '@/components/site/CommandPalette';
 import RouteTransition from '@/components/site/RouteTransition';
+import StarCursor from '@/components/site/StarCursor';
 
 const sans = Alexandria({ subsets: ['arabic', 'latin'], weight: ['300', '400', '600'], variable: '--f-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--f-mono' });
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
         <SmoothScroll>{children}</SmoothScroll>
         <CommandPalette commands={commands} />
         <RouteTransition />
+        <StarCursor />
       </body>
     </html>
   );

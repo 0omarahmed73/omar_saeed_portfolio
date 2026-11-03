@@ -89,6 +89,24 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes frame-in { from { opacity: 0; transform: scale(1.04); } }
 
+/* Star cursor: shown only once StarCursor confirms a mouse (html.has-star-cursor). Text fields keep the text caret. */
+.star-dot, .star-ring { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; display: none; }
+.has-star-cursor .star-dot, .has-star-cursor .star-ring { display: block; }
+.has-star-cursor, .has-star-cursor * { cursor: none; }
+.has-star-cursor input, .has-star-cursor textarea, .has-star-cursor [contenteditable] { cursor: text; }
+.star-dot::before { content: ""; position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--star); box-shadow: 0 0 8px rgba(245,215,110,.8); transition: transform .2s, opacity .2s; }
+.star-ring::before { content: ""; position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid rgba(185,201,228,.6); transition: width .3s cubic-bezier(.2,.7,.2,1), height .3s cubic-bezier(.2,.7,.2,1), margin .3s cubic-bezier(.2,.7,.2,1), background .3s, border-color .3s; }
+.star-ring span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--f-mono), monospace; font-size: 11px; letter-spacing: .04em; color: var(--night-deep); opacity: 0; transition: opacity .2s; }
+.star-ring[data-mode="link"]::before { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-color: var(--moon); background: rgba(245,215,110,.08); }
+.star-ring[data-mode="frame"]::before { width: 110px; height: 110px; margin: -55px 0 0 -55px; border-color: var(--moon); background: var(--moon); box-shadow: 0 8px 24px rgba(3,9,23,.45); }
+.star-ring[data-mode="frame"] span { opacity: 1; transition-delay: .1s; }
+.star-dot[data-mode="frame"]::before { opacity: 0; }
+.star-cursor-down .star-dot::before { transform: scale(.6); }
+.star-cursor-down .star-ring::before { border-color: var(--star); }
+.star-cursor-out .star-dot, .star-cursor-out .star-ring { opacity: 0; }
+/* The ring carries the label over frames, so the frame's own tag stays hidden. */
+.has-star-cursor [data-cursor="frame"] [class*="stepCloser"] { display: none; }
+
 /* Command palette */
 .palette-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(4, 10, 24, .75); display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
 .palette { width: min(560px, 100%); background: var(--cobalt); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }

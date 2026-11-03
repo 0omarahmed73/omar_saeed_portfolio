@@ -94,7 +94,7 @@ export default function Gallery({ groups, total }) {
         <ul ref={rail} className={s.rail} key={group.hall.id}>
           {group.works.map((w) => (
             <li key={w.slug} className={w.frame === 'large' ? s.large : undefined}>
-              <Link href={`/gallery/${w.slug}`} className={s.artwork} data-transition="none" onClick={(e) => open(e, w)} aria-label={`View ${w.title}`}>
+              <Link href={`/gallery/${w.slug}`} className={s.artwork} data-transition="none" data-cursor="frame" onClick={(e) => open(e, w)} aria-label={`View ${w.title}`}>
                 <Frame work={w} />
                 <span className={`mono ${s.stepCloser}`} aria-hidden="true">Step closer <b>→</b></span>
                 <Plaque work={w} />
