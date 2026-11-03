@@ -1,24 +1,25 @@
-.intro { min-height: calc(100svh - 72px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 48px var(--gutter); }
-.introMark { width: min(340px, 70vw); height: auto; color: var(--starlight); margin-bottom: 28px; }
+.intro { min-height: calc(100svh - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; padding: 48px var(--gutter) 64px; }
+.introMark { width: min(300px, 62vw); height: auto; color: var(--starlight); margin-bottom: 40px; }
 /* The cursor blinks with fill-opacity so GSAP stays free to reveal it with opacity in the story. */
 .introMark rect, .storyMark rect, .beatMark rect { animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { fill-opacity: 0; } }
-.name { margin: 0; font-size: clamp(44px, 7vw, 72px); font-weight: 600; letter-spacing: -1.5px; line-height: 1; }
-.nameAr { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 600; line-height: 1.25; }
-.role { margin: 8px 0 0; font-size: 15px; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: var(--sky); }
-.cue { margin: 36px 0 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--moon); }
+.name { margin: 22px 0 0; font-size: clamp(54px, 8.1vw, 120px); font-weight: 600; letter-spacing: -.065em; line-height: .9; }
+.nameAr { margin: 22px 0 0; font-size: clamp(24px, 3vw, 30px); font-weight: 300; line-height: 1.4; color: var(--star); }
+.cue { margin: 48px 0 0; display: flex; flex-direction: column; align-items: center; gap: 9px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.cue i { font-style: normal; font-size: 20px; color: var(--star); animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
 
 .story { position: relative; }
 .stage { height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
 .storyMark { width: min(420px, 90%); height: auto; color: var(--starlight); justify-self: center; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .steps li { display: flex; gap: 16px; align-items: baseline; font-size: clamp(18px, 2.2vw, 26px); color: var(--sky); opacity: .45; transition: opacity .3s, color .3s; }
-.steps li span { font-size: 13px; color: var(--moon); }
+.steps li span { font-size: 12px; color: var(--star); }
 .steps li.active { opacity: 1; color: var(--starlight); }
 .live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-block: 24px 72px; }
-.beatCard { margin: 0; background: var(--cobalt); border-radius: 16px; padding: 28px 22px; display: flex; flex-direction: column; gap: 18px; }
+.beatCard { margin: 0; background: #102b55; border: 1px solid var(--line); padding: 28px 22px; display: flex; flex-direction: column; gap: 18px; }
 .beatMark { width: 100%; max-width: 180px; height: 150px; color: var(--starlight); align-self: center; }
 .beatCard figcaption { font-size: 17px; line-height: 1.45; }
 

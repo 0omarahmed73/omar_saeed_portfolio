@@ -46,12 +46,12 @@ export default function StoryHero() {
 
   return (
     <>
-      <section className={s.intro} aria-labelledby="hero-name">
+      <section className={`sky ${s.intro}`} aria-labelledby="hero-name">
         <CodeEye className={s.introMark} title="Omar A. Saeed's mark: code brackets around the letter O, with a cursor beneath" />
-        <h1 id="hero-name" className={s.name}>Omar A. Saeed</h1>
+        <p className="eyebrow">Odoo · Full Stack Web Developer</p>
+        <h1 id="hero-name" className={s.name}>Omar A. <i className="outline">Saeed</i></h1>
         <p className={s.nameAr} lang="ar" dir="rtl">عمر أ. سعيد</p>
-        <p className={s.role}>Odoo · Full Stack Web Developer</p>
-        <p className={s.cue}>Scroll — how the mark is made ↓</p>
+        <p className={s.cue}><span>Scroll — how the mark is made</span><i aria-hidden="true">↓</i></p>
       </section>
 
       {still ? (

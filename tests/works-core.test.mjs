@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateWorks, groupByHall, neighbours, plaqueFields, frameImage } from '../lib/works-core.mjs';
+import { validateWorks, groupByHall, neighbours, plaqueFields, frameImage, catalogueNumber, toCard } from '../lib/works-core.mjs';
 
 const halls = [
   { id: 'a', order: 2, num: 'II', name: 'A', nameAr: '' },
@@ -51,4 +51,18 @@ test('plaqueFields hides empty optional fields', () => {
 test('frameImage returns null without images and an 800 variant with', () => {
   assert.equal(frameImage(w()), null);
   assert.deepEqual(frameImage(w({ images: ['/works/x/cover.webp'] })), { src: '/works/x/cover.webp', src800: '/works/x/cover-800.webp' });
+});
+
+test('catalogueNumber numbers works in file order, two digits, empty for unknown slugs', () => {
+  const ws = [{ slug: 'a' }, { slug: 'b' }];
+  assert.equal(catalogueNumber(ws, 'a'), '01');
+  assert.equal(catalogueNumber(ws, 'b'), '02');
+  assert.equal(catalogueNumber(ws, 'zzz'), '');
+});
+
+test('toCard flattens a work for the corridor and keeps empty fields empty', () => {
+  const w = { slug: 'x', title: 'X', titleAr: '', year: null, client: '', medium: ['A', 'B'], summary: 'S', frame: 'large', images: ['/works/x/cover.webp'], description: 'long' };
+  assert.deepEqual(toCard(w, '03'), { slug: 'x', no: '03', title: 'X', titleAr: '', year: '', client: '', medium: 'A · B', summary: 'S', frame: 'large', image: { src: '/works/x/cover.webp', src800: '/works/x/cover-800.webp' } });
+  assert.equal(toCard({ ...w, images: [], year: 2024 }, '01').image, null);
+  assert.equal(toCard({ ...w, year: 2024 }, '01').year, '2024');
 });

@@ -1,127 +1,397 @@
 [
   {
-    "slug": "moc", "hall": "systems", "title": "MOC Internal Management System", "titleAr": "", "year": null,
-    "client": "Saudi Ministry of Culture", "medium": ["OWL", "REST APIs", "Firebase", "Webview"], "role": "",
+    "slug": "moc",
+    "hall": "systems",
+    "title": "MOC Internal Management System",
+    "titleAr": "",
+    "year": null,
+    "client": "Saudi Ministry of Culture",
+    "medium": [
+      "OWL",
+      "REST APIs",
+      "Firebase",
+      "Webview"
+    ],
+    "role": "",
     "summary": "Contributed to a full internal operations system covering maintenance and hospitality, including Figma-based kitchen and kiosk interfaces, a POS-style Odoo app, mobile APIs and real-time Firebase notifications.",
     "description": "Contributed to a full internal operations system covering maintenance and hospitality, including Figma-based kitchen and kiosk interfaces, a POS-style Odoo app, mobile APIs and real-time Firebase notifications.",
-    "links": {}, "frame": "large", "images": []
+    "links": {},
+    "frame": "large",
+    "images": []
   },
   {
-    "slug": "plementus", "hall": "systems", "title": "Plementus Website & Team Dashboard", "titleAr": "", "year": null,
-    "client": "Odoo / Company Platform", "medium": ["Odoo", "Charts", "Role-based views"], "role": "",
+    "slug": "plementus",
+    "hall": "systems",
+    "title": "Plementus Website & Team Dashboard",
+    "titleAr": "",
+    "year": null,
+    "client": "Odoo / Company Platform",
+    "medium": [
+      "Odoo",
+      "Charts",
+      "Role-based views"
+    ],
+    "role": "",
     "summary": "Developed the company website from scratch and built an internal team dashboard with task stages, performance charts, role-based views and live frontend/backend integration.",
     "description": "Developed the company website from scratch and built an internal team dashboard with task stages, performance charts, role-based views and live frontend/backend integration.",
-    "links": {}, "frame": "normal", "images": []
+    "links": {},
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "nob", "hall": "systems", "title": "NOB", "titleAr": "", "year": null,
-    "client": "Employee Dashboard", "medium": ["Odoo", "Dashboard", "Employee UX"], "role": "",
+    "slug": "nob",
+    "hall": "systems",
+    "title": "NOB",
+    "titleAr": "",
+    "year": null,
+    "client": "Employee Dashboard",
+    "medium": [
+      "Odoo",
+      "Dashboard",
+      "Employee UX"
+    ],
+    "role": "",
     "summary": "Created a complete employee dashboard to bring employee information and workflows into a focused, usable interface.",
     "description": "Created a complete employee dashboard to bring employee information and workflows into a focused, usable interface.",
-    "links": {}, "frame": "normal", "images": []
+    "links": {},
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "joviality", "hall": "systems", "title": "Joviality", "titleAr": "", "year": null,
-    "client": "AI / Attendance System", "medium": ["Face ID", "face-api.js", "Odoo", "Attendance"], "role": "",
+    "slug": "joviality",
+    "hall": "systems",
+    "title": "Joviality",
+    "titleAr": "",
+    "year": null,
+    "client": "AI / Attendance System",
+    "medium": [
+      "Face ID",
+      "face-api.js",
+      "Odoo",
+      "Attendance"
+    ],
+    "role": "",
     "summary": "Built the Face ID attendance module for an Odoo deployment, using on-device face recognition (face-api.js) to bring automated identity checks into an operational attendance workflow.",
     "description": "Built the Face ID attendance module for an Odoo deployment, using on-device face recognition (face-api.js) to bring automated identity checks into an operational attendance workflow.",
-    "links": {}, "frame": "normal", "images": []
+    "links": {},
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "egyptwood", "hall": "systems", "title": "Egyptwood", "titleAr": "", "year": null,
-    "client": "Odoo / Inventory & Website", "medium": ["Odoo", "Inventory", "Stock"], "role": "",
+    "slug": "egyptwood",
+    "hall": "systems",
+    "title": "Egyptwood",
+    "titleAr": "",
+    "year": null,
+    "client": "Odoo / Inventory & Website",
+    "medium": [
+      "Odoo",
+      "Inventory",
+      "Stock"
+    ],
+    "role": "",
     "summary": "Contributed to the website and implemented inventory and stock-related features within the business workflow.",
     "description": "Contributed to the website and implemented inventory and stock-related features within the business workflow.",
-    "links": { "live": "https://www.egyptwood.com/" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://www.egyptwood.com/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/egyptwood/cover.webp"
+    ]
   },
   {
-    "slug": "marseilia", "hall": "systems", "title": "Marseilia", "titleAr": "", "year": null,
-    "client": "Real Estate / Odoo", "medium": ["Masterplan", "Leaflet", "Widgets"], "role": "",
+    "slug": "marseilia",
+    "hall": "systems",
+    "title": "Marseilia",
+    "titleAr": "",
+    "year": null,
+    "client": "Real Estate / Odoo",
+    "medium": [
+      "Masterplan",
+      "Leaflet",
+      "Widgets"
+    ],
+    "role": "",
     "summary": "Created a real-estate masterplan experience and developed phone-notes widgets to support property workflows and everyday team interactions.",
     "description": "Created a real-estate masterplan experience and developed phone-notes widgets to support property workflows and everyday team interactions.",
-    "links": {}, "frame": "normal", "images": []
+    "links": {},
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "mrc", "hall": "systems", "title": "MRC", "titleAr": "", "year": null,
-    "client": "Odoo 18 Upgrade", "medium": ["Odoo 18", "Portal", "Authentication"], "role": "",
+    "slug": "mrc",
+    "hall": "systems",
+    "title": "MRC",
+    "titleAr": "",
+    "year": null,
+    "client": "Odoo 18 Upgrade",
+    "medium": [
+      "Odoo 18",
+      "Portal",
+      "Authentication"
+    ],
+    "role": "",
     "summary": "Upgraded the login portal to Odoo 18, adapting the authentication experience to the newer Odoo version.",
     "description": "Upgraded the login portal to Odoo 18, adapting the authentication experience to the newer Odoo version.",
-    "links": {}, "frame": "normal", "images": []
+    "links": {},
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "etatwir", "hall": "web", "title": "Etatwir E-learning Platform", "titleAr": "", "year": null,
-    "client": "Odoo / E-learning", "medium": ["Odoo Website", "Dashboards", "Multi-role"], "role": "",
+    "slug": "etatwir",
+    "hall": "web",
+    "title": "Etatwir E-learning Platform",
+    "titleAr": "",
+    "year": null,
+    "client": "Odoo / E-learning",
+    "medium": [
+      "Odoo Website",
+      "Dashboards",
+      "Multi-role"
+    ],
+    "role": "",
     "summary": "Developed a full e-learning platform with separate experiences for individuals, instructors and companies, including dashboards, enrollment, content delivery and progress tracking.",
     "description": "Developed a full e-learning platform with separate experiences for individuals, instructors and companies, including dashboards, enrollment, content delivery and progress tracking.",
-    "links": { "live": "https://www.etatwir.com/" }, "frame": "large", "images": []
+    "links": {
+      "live": "https://www.etatwir.com/"
+    },
+    "frame": "large",
+    "images": [
+      "/works/etatwir/cover.webp"
+    ]
   },
   {
-    "slug": "oddny", "hall": "web", "title": "Oddny", "titleAr": "", "year": null,
-    "client": "Website / Odoo", "medium": ["Odoo Website", "Frontend", "Responsive UI"], "role": "",
+    "slug": "oddny",
+    "hall": "web",
+    "title": "Oddny",
+    "titleAr": "",
+    "year": null,
+    "client": "Website / Odoo",
+    "medium": [
+      "Odoo Website",
+      "Frontend",
+      "Responsive UI"
+    ],
+    "role": "",
     "summary": "Created the entire website, from the overall interface and layouts through responsive frontend implementation and Odoo integration.",
     "description": "Created the entire website, from the overall interface and layouts through responsive frontend implementation and Odoo integration.",
-    "links": { "live": "https://www.oddny.co/" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://www.oddny.co/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/oddny/cover.webp"
+    ]
   },
   {
-    "slug": "united-elevators", "hall": "web", "title": "United Elevators", "titleAr": "", "year": null,
-    "client": "Website / Odoo", "medium": ["Odoo Website", "Frontend", "Responsive UI"], "role": "",
+    "slug": "united-elevators",
+    "hall": "web",
+    "title": "United Elevators",
+    "titleAr": "",
+    "year": null,
+    "client": "Website / Odoo",
+    "medium": [
+      "Odoo Website",
+      "Frontend",
+      "Responsive UI"
+    ],
+    "role": "",
     "summary": "Created the entire website with a custom frontend experience, responsive layouts and Odoo-powered content and business integration.",
     "description": "Created the entire website with a custom frontend experience, responsive layouts and Odoo-powered content and business integration.",
-    "links": { "live": "https://www.unitedelevators.net/" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://www.unitedelevators.net/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/united-elevators/cover.webp"
+    ]
   },
   {
-    "slug": "indoqat", "hall": "web", "title": "Indoqat", "titleAr": "", "year": null,
-    "client": "Corporate Website", "medium": ["Website", "Frontend", "Responsive UI"], "role": "",
+    "slug": "indoqat",
+    "hall": "web",
+    "title": "Indoqat",
+    "titleAr": "",
+    "year": null,
+    "client": "Corporate Website",
+    "medium": [
+      "Website",
+      "Frontend",
+      "Responsive UI"
+    ],
+    "role": "",
     "summary": "Developed the company website, creating the frontend experience and responsive pages for the company’s online presence.",
     "description": "Developed the company website, creating the frontend experience and responsive pages for the company’s online presence.",
-    "links": { "live": "https://www.indoqat.com/" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://www.indoqat.com/"
+    },
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "sarmad", "hall": "web", "title": "Sarmad", "titleAr": "", "year": null,
-    "client": "Arabic editorial magazine", "medium": ["Next.js", "Payload CMS", "PostgreSQL", "Cloudflare R2", "Arabic RTL"], "role": "",
+    "slug": "sarmad",
+    "hall": "web",
+    "title": "Sarmad",
+    "titleAr": "",
+    "year": null,
+    "client": "Arabic editorial magazine",
+    "medium": [
+      "Next.js",
+      "Payload CMS",
+      "PostgreSQL",
+      "Cloudflare R2",
+      "Arabic RTL"
+    ],
+    "role": "",
     "summary": "An Arabic, right-to-left editorial magazine about ancient myths and civilizations.",
     "description": "An Arabic, right-to-left editorial magazine about ancient myths and civilizations. My work: the identity, the layout system, the Arabic admin theme, search and the Heroku deployment. Built with AI coding assistants under my direction.",
-    "links": { "live": "https://sarmadstories.cc/" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://sarmadstories.cc/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/sarmad/cover.webp"
+    ]
   },
   {
-    "slug": "taif", "hall": "workshop", "title": "TAIF", "titleAr": "", "year": null,
-    "client": "Open-source desktop and Android app", "medium": ["Tauri", "React", "TypeScript", "Rust", "Kotlin"], "role": "",
+    "slug": "taif",
+    "hall": "workshop",
+    "title": "TAIF",
+    "titleAr": "",
+    "year": null,
+    "client": "Open-source desktop and Android app",
+    "medium": [
+      "Tauri",
+      "React",
+      "TypeScript",
+      "Rust",
+      "Kotlin"
+    ],
+    "role": "",
     "summary": "A free, local-first, open-source (GPL-3.0) app for trimming, cutting, compressing and converting audio, video and image files, with on-device vocal separation, in English, Arabic and Portuguese.",
     "description": "A free, local-first, open-source (GPL-3.0) app for trimming, cutting, compressing and converting audio, video and image files, with on-device vocal separation, in English, Arabic and Portuguese. I designed the visual identity and brand. Runs on desktop and Android (tested on a physical Android phone). Built with AI coding assistants under my direction.",
-    "links": { "live": "https://taif-chi.vercel.app/", "source": "https://github.com/0omarahmed73/TaifVisual" }, "frame": "large", "images": []
+    "links": {
+      "live": "https://taif-chi.vercel.app/",
+      "source": "https://github.com/0omarahmed73/TaifVisual"
+    },
+    "frame": "large",
+    "images": [
+      "/works/taif/cover.webp"
+    ]
   },
   {
-    "slug": "washij", "hall": "workshop", "title": "WASHIJ", "titleAr": "وَشيج", "year": null,
-    "client": "Arabic-first digital art museum", "medium": ["Web", "Android"], "role": "",
+    "slug": "washij",
+    "hall": "workshop",
+    "title": "WASHIJ",
+    "titleAr": "وَشيج",
+    "year": null,
+    "client": "Arabic-first digital art museum",
+    "medium": [
+      "Web",
+      "Android"
+    ],
+    "role": "",
     "summary": "An Arabic-first digital art museum for exploring paintings, artists, art movements, and the relationships between them.",
     "description": "WASHIJ is an Arabic-first digital art museum for exploring paintings, artists, art movements, and the relationships between them. It is a museum experience: there are no prices, carts, bids, or purchase flows.",
-    "links": { "live": "https://washij.vercel.app", "source": "https://github.com/0omarahmed73/WASHIJ" }, "frame": "large", "images": []
+    "links": {
+      "live": "https://washij.vercel.app",
+      "source": "https://github.com/0omarahmed73/WASHIJ"
+    },
+    "frame": "large",
+    "images": [
+      "/works/washij/cover.webp"
+    ]
   },
   {
-    "slug": "rafiq", "hall": "workshop", "title": "Rafiq", "titleAr": "رفيق", "year": null,
-    "client": "Arabic self-care app", "medium": ["React", "TypeScript", "PWA", "Capacitor"], "role": "",
+    "slug": "rafiq",
+    "hall": "workshop",
+    "title": "Rafiq",
+    "titleAr": "رفيق",
+    "year": null,
+    "client": "Arabic self-care app",
+    "medium": [
+      "React",
+      "TypeScript",
+      "PWA",
+      "Capacitor"
+    ],
+    "role": "",
     "summary": "A calm, private Arabic app for self-care; everything stays on the device.",
     "description": "A calm, private Arabic app that accompanies you through ten steps of self-care. Everything you write in it stays on your device only. Runs offline as a PWA and on Android.",
-    "links": { "live": "https://rafiq-iota-neon.vercel.app", "source": "https://github.com/0omarahmed73/rafiq", "apk": "https://github.com/0omarahmed73/rafiq/releases/latest/download/rafiq-0.2.0-release.apk" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://rafiq-iota-neon.vercel.app",
+      "source": "https://github.com/0omarahmed73/rafiq",
+      "apk": "https://github.com/0omarahmed73/rafiq/releases/latest/download/rafiq-0.2.0-release.apk"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/rafiq/cover.webp"
+    ]
   },
   {
-    "slug": "millennium-snake", "hall": "workshop", "title": "Millennium Snake", "titleAr": "", "year": null,
-    "client": "Game", "medium": ["React 19", "TypeScript", "Vite", "Capacitor"], "role": "",
+    "slug": "millennium-snake",
+    "hall": "workshop",
+    "title": "Millennium Snake",
+    "titleAr": "",
+    "year": null,
+    "client": "Game",
+    "medium": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Capacitor"
+    ],
+    "role": "",
     "summary": "Classic Snake, reborn in an Egyptian temple.",
     "description": "Classic Snake, reborn in an Egyptian temple, with a Blue-Eyes-style dragon, the Millennium items and a deck of Duel Monsters cards. Plays on the web as an installable PWA and on Android.",
-    "links": { "live": "https://millennium-snake.vercel.app", "source": "https://github.com/0omarahmed73/Millennium_Snake", "apk": "https://github.com/0omarahmed73/Millennium_Snake/releases/latest/download/MillenniumSnake-universal-release.apk" }, "frame": "normal", "images": []
+    "links": {
+      "live": "https://millennium-snake.vercel.app",
+      "source": "https://github.com/0omarahmed73/Millennium_Snake",
+      "apk": "https://github.com/0omarahmed73/Millennium_Snake/releases/latest/download/MillenniumSnake-universal-release.apk"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/millennium-snake/cover.webp"
+    ]
   },
   {
-    "slug": "uns", "hall": "workshop", "title": "UNS", "titleAr": "أُنس", "year": null,
-    "client": "Android app", "medium": ["Flutter", "Dart", "Arabic RTL"], "role": "",
+    "slug": "uns",
+    "hall": "workshop",
+    "title": "UNS",
+    "titleAr": "أُنس",
+    "year": null,
+    "client": "Android app",
+    "medium": [
+      "Flutter",
+      "Dart",
+      "Arabic RTL"
+    ],
+    "role": "",
     "summary": "An Arabic, right-to-left Flutter app for Android with daily azkar, a digital tasbeeh, prayer times, a daily verse and hadith, and local reminders.",
     "description": "An Arabic, right-to-left Flutter app for Android with daily azkar, a digital tasbeeh, prayer times, a daily verse and hadith, and local reminders. Source available on GitHub.",
-    "links": { "source": "https://github.com/0omarahmed73/UNSAzkar" }, "frame": "normal", "images": []
+    "links": {
+      "source": "https://github.com/0omarahmed73/UNSAzkar"
+    },
+    "frame": "normal",
+    "images": []
   },
   {
-    "slug": "mashhad", "hall": "workshop", "title": "Mashhad", "titleAr": "", "year": null,
-    "client": "", "medium": ["TypeScript"], "role": "",
-    "summary": "", "description": "",
-    "links": { "source": "https://github.com/0omarahmed73/Mashhad" }, "frame": "normal", "images": []
+    "slug": "mashhad",
+    "hall": "workshop",
+    "title": "Mashhad",
+    "titleAr": "",
+    "year": null,
+    "client": "",
+    "medium": [
+      "TypeScript"
+    ],
+    "role": "",
+    "summary": "",
+    "description": "",
+    "links": {
+      "source": "https://github.com/0omarahmed73/Mashhad"
+    },
+    "frame": "normal",
+    "images": []
   }
 ]
