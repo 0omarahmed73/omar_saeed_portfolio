@@ -12,7 +12,7 @@ export default function StarCursor() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = document.documentElement;
-    root.classList.add('has-star-cursor');
+    root.classList.add('has-star-cursor', 'star-cursor-out'); // hidden until the first move, so it never sits at the corner
     let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
 
     const tick = () => {
