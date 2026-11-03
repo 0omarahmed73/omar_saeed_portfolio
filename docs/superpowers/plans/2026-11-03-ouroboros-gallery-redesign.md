@@ -1,8 +1,8 @@
-# Ouroboros Gallery Redesign Implementation Plan
+# Eye Mark Gallery Redesign Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rebuild the portfolio as an espresso-brown, Ouroboros-branded site: a scroll-story homepage, a `/gallery` museum corridor with three halls of 18 works, and a static page per work.
+**Goal:** Rebuild the portfolio as an espresso-brown site branded with the eye mark: a scroll-story homepage, a `/gallery` museum corridor with three halls of 18 works, and a static page per work.
 
 **Architecture:** Next.js 16 App Router. Pure, framework-free logic (content validation, grouping, corridor geometry, position storage, story-path checks) lives in `.mjs` modules under `lib/` and is unit-tested with Node's built-in test runner. Pages are server components that read `content/works.json` and `content/halls.json`; motion lives in small client components (GSAP + ScrollTrigger + Lenis). The Three.js atmosphere is an optional, lazily loaded layer behind a fully working DOM corridor.
 
@@ -14,7 +14,7 @@
 
 - No new runtime dependencies. No framework upgrades. Dev-only scripts may use tools already on the machine (`google-chrome`, ImageMagick `convert`).
 - Before writing routing, metadata, `generateStaticParams`, `notFound` or font code, read the matching guide in `node_modules/next/dist/docs/` (per `AGENTS.md`). This Next.js has breaking changes.
-- Palette tokens, exactly: `--espresso #2A1E15`, `--espresso-deep #1F160F`, `--coffee #3A2A1E`, `--frame #22180F`, `--papyrus #EFE6D2`, `--sand #D4C5AC`, `--gold-ochre #E0A86A`, `--ochre #B5452C` (on papyrus only), `--stone #4A443C` (on papyrus only).
+- Palette tokens, exactly: `--espresso #2A1E15`, `--espresso-deep #1F160F`, `--coffee #3A2A1E`, `--frame #22180F`, `--papyrus #EFE6D2`, `--sand #D4C5AC`, `--gold-ochre #E0A86A`, `--copper #C98652` (mark and kohl-line node), `--ochre #B5452C` (on papyrus only), `--stone #4A443C` (on papyrus only).
 - Fonts: Alexandria (300, 400, 600; subsets `arabic`, `latin`) and JetBrains Mono (400), via `next/font/google`.
 - Site language is English with Arabic accents; Arabic runs get `lang="ar" dir="rtl"`.
 - Copy: never invent facts. Empty optional fields (`year`, `titleAr`, `role`) are hidden, never shown as placeholders on the live site.
@@ -43,7 +43,7 @@
 | `lib/works-core.mjs` | Pure: `validateWorks`, `groupByHall`, `neighbours`, `plaqueFields`, `frameImage` |
 | `lib/works.mjs` | Loads the JSON, runs validation at import time in dev/build, exports `getHalls`, `getGroups`, `getWork`, `getNeighbours`, `allSlugs` |
 | `lib/corridor.mjs` | Pure: `corridorLayout`, `hallAtProgress`, `savePosition`, `readPosition`, `shouldUseAtmosphere` |
-| `lib/story.mjs` | Pure: the four story beats' path data and `numberCount` |
+| `lib/story.mjs` | Pure: the four story beats (captions and which mark parts each shows) |
 | `app/globals.css` | Rewritten: tokens, base type, focus styles, reduced-motion rules |
 | `app/layout.js` | Fonts, metadata, `<TopBar/>`, `<CommandPalette/>` |
 | `app/page.js` | Homepage (server): `<StoryHero/>`, `<About/>`, `<SiteFooter/>` |
@@ -51,10 +51,10 @@
 | `app/gallery/[slug]/page.js` | Work page (server, static) |
 | `app/not-found.js` | Branded 404 |
 | `components/site/TopBar.js`, `CommandPalette.js`, `SiteFooter.js`, `SmoothScroll.js` | Shared chrome; `SmoothScroll` owns the single Lenis + ScrollTrigger hookup |
-| `components/home/StoryHero.js`, `SnakeLine.js`, `About.js` | Homepage pieces |
+| `components/home/StoryHero.js`, `KohlLine.js`, `About.js` | Homepage pieces |
 | `components/gallery/Corridor.js`, `Frame.js`, `Plaque.js`, `HallSign.js`, `FloorPlan.js`, `WorkList.js`, `Atmosphere.js` | Gallery pieces |
 | `components/work/Screenshots.js` | Work-page screenshot viewer |
-| `public/brand/` | Ouroboros SVGs; favicons go to `app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`) |
+| `public/brand/` | Eye-mark SVGs (`eye-ivory.svg`, `eye-espresso.svg`, `compact-*.svg`); favicons go to `app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`) |
 | `public/works/<slug>/` | `cover.webp` (1600w), `cover-800.webp`, further shots |
 | `scripts/capture-shots.mjs` | Dev-only screenshot capture |
 | `tests/*.test.mjs` | Unit tests; run with `npm test` |
@@ -178,7 +178,7 @@ test('frameImage returns null without images and an 800 variant with', () => {
 
 **Files:**
 - Delete: `components/atlas/`, `components/Network.js`, `components/Splash.js`, `app/atlas.css`, `app/pantheon.css`, `app/splash.css`, `public/atlas/`, `app/icon.svg`, `lib/data.js` (after Task 1 owns the content; move `skills` and timeline into `content/portfolio.json` as `skills` and `timeline`)
-- Create: `public/brand/ouroboros-cream.svg`, `public/brand/ouroboros-ink.svg` (from `../logo/final/svg/`), `app/icon.svg` (= `favicon.svg`), `app/favicon.ico`, `app/apple-icon.png`, `components/site/TopBar.js`, `components/site/SmoothScroll.js`, `components/site/SiteFooter.js`
+- Create: `public/brand/eye-ivory.svg`, `public/brand/eye-espresso.svg`, `public/brand/compact-ivory.svg` (from `../logo/final/svg/`), `app/icon.svg` (= `logo/final/favicon/favicon.svg`, the compact mark), `app/favicon.ico`, `app/apple-icon.png`, `components/site/TopBar.js`, `components/site/SmoothScroll.js`, `components/site/SiteFooter.js`
 - Modify: `app/globals.css` (rewrite), `app/layout.js`, `components/site/CommandPalette.js` (moved out of `app/page.js`), `tailwind.config.js` (colors → the tokens; fonts → `var(--f-sans)`, `var(--f-mono)`)
 
 **Interfaces:**
@@ -202,33 +202,33 @@ test('frameImage returns null without images and an 800 variant with', () => {
 - Modify: `app/page.js`
 
 **Interfaces:**
-- Produces: `BEATS: { id: string, caption: string, paths: string[] }[]` (four beats, in spec order, captions verbatim from spec §4.1) and `numberCount(d: string) => number`; `<StoryHero/>` client component.
+- Produces: `BEATS: { id: string, caption: string, show: string[] }[]` (four beats in spec order, captions verbatim from spec §4.1; `show` lists which mark parts are visible: `o`, `ain`, `ain-inside`, `lids`, `brow`, `drop`, `kohl`) and `<StoryHero/>` client component.
 
-- [ ] **Step 1: Write failing test** `tests/story.test.mjs`: `BEATS.length === 4`; captions equal the four spec strings exactly; every beat has the same number of paths; for each path index `i`, `numberCount(BEATS[k].paths[i])` is equal for all `k` (so GSAP can interpolate `d` without a morph plugin); `numberCount('M0 0L10 5.5')` is `4`.
+- [ ] **Step 1: Write failing test** `tests/story.test.mjs`: `BEATS.length === 4`; captions equal the four spec strings exactly; beat 1 shows only `o`, beat 2 only `ain`, beat 3 `o` + `ain-inside`, beat 4 every part; each beat's `show` is a superset of the previous beat's except that `ain` is replaced by `ain-inside` from beat 3.
 - [ ] **Step 2: Run** `npm test` — Expected: FAIL.
-- [ ] **Step 3: Author `lib/story.mjs`.** Beat 4 uses the Ouroboros body outline from `public/brand/ouroboros-cream.svg`; beats 1–3 are drawn as the same command structure (O + ع split, Phoenician circle with dot, Egyptian eye), resampled to the beat-4 point count. Where a layer cannot share structure, give it an empty-equivalent path at the same count and cross-fade opacity instead.
+- [ ] **Step 3: Author `lib/story.mjs`** with the beats above. The drawings come from the brand-kit geometry (`logo/final/svg/eye-ivory.svg`): each part is its own `<path>`/`<circle>` with an `id`, so beats only toggle and stroke-reveal parts.
 - [ ] **Step 4: Run** `npm test` — Expected: PASS.
-- [ ] **Step 5: Implement `<StoryHero/>`:** opening state = mark with a slow dash-offset travel along the body (not rotation), name EN + AR, role line, scroll cue. A ScrollTrigger pin of `300vh` (desktop) / `250vh` (`max-width: 767px`) with `scrub: true` tweens `attr:{d}` through the beats and swaps captions in an `aria-live="polite"` region. Reduced motion: no pin; render the four beats as a static row of small drawings with captions, then the mark.
+- [ ] **Step 5: Implement `<StoryHero/>`:** opening state = the full mark with the kohl line drawing once to its node, name EN + AR, role line, scroll cue. A ScrollTrigger pin of `300vh` (desktop) / `250vh` (`max-width: 767px`) with `scrub: true` reveals each beat’s parts with `stroke-dashoffset` and moves the ع into the O with a transform and swaps captions in an `aria-live="polite"` region. Reduced motion: no pin; render the four beats as a static row of small drawings with captions, then the mark.
 - [ ] **Step 6: Verify** with headless Chrome screenshots at scroll 0, 25 %, 50 %, 75 % and 100 % of the pin (via `window.scrollTo` in a `--virtual-time-budget` run) at 1440 and 390 px; and one run with `--force-prefers-reduced-motion` showing the static row.
 - [ ] **Step 7: Commit** `git commit -m "feat: two-alphabets scroll story hero"`
 
 ---
 
-### Task 5: Snake line, About me and footer
+### Task 5: Kohl line, About me and footer
 
 **Files:**
-- Create: `components/home/SnakeLine.js`, `components/home/About.js`
+- Create: `components/home/KohlLine.js`, `components/home/About.js`
 - Modify: `app/page.js`, `content/portfolio.json` (add `about: { heading, paragraphs[] , photo }`)
 
 **Interfaces:**
 - Consumes: `portfolio.skills`, `portfolio.timeline` (Task 3), `<SiteFooter/>` (Task 3).
-- Produces: `<SnakeLine/>` (an absolutely positioned SVG path from the hero's end to the footer link; `stroke-dashoffset` scrubbed by page scroll; gold-ochre dot at its head; static fully drawn under reduced motion).
+- Produces: `<KohlLine/>` (an absolutely positioned SVG path from the hero's kohl-line node to the footer link; `stroke-dashoffset` scrubbed by page scroll; copper node at its head; static fully drawn under reduced motion).
 
 - [ ] **Step 1:** Add `about` to `content/portfolio.json` with the heading "I build the systems businesses run on." and the two paragraphs from the approved prototype; `photo: ""` (hidden until supplied).
-- [ ] **Step 2:** Implement `<About/>` per spec §4.3 (photo only when `photo` is set; skills as four inline groups; four timeline lines) and `<SnakeLine/>`; assemble `app/page.js` = `StoryHero`, `SnakeLine`, `About` (`id="about"`), `SiteFooter`.
+- [ ] **Step 2:** Implement `<About/>` per spec §4.3 (photo only when `photo` is set; skills as four inline groups; four timeline lines) and `<KohlLine/>`; assemble `app/page.js` = `StoryHero`, `KohlLine`, `About` (`id="about"`), `SiteFooter`.
 - [ ] **Step 3: Verify** `npm run build` and screenshots at 1440 / 900 / 390 px: no horizontal overflow (`document.documentElement.scrollWidth === innerWidth`), footer "Enter the gallery" links to `/gallery`.
 - [ ] **Step 4: Verify** the JS budget: `next build` output shows `/` first-load JS under 200 KB gzipped.
-- [ ] **Step 5: Commit** `git commit -m "feat: about section, snake line and footer"`
+- [ ] **Step 5: Commit** `git commit -m "feat: about section, kohl line and footer"`
 
 ---
 
