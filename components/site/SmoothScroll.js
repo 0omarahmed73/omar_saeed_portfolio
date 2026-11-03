@@ -1,11 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadMotion } from '@/lib/motion';
 
 let lenis = null;
 // Scroll to a pixel offset or element, smoothly when Lenis is running.
@@ -18,12 +14,18 @@ export function scrollToTarget(target, opts = {}) {
 export default function SmoothScroll({ children }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    lenis = new Lenis({ duration: 1.1, anchors: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    const raf = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; };
+    let cancelled = false;
+    let stop = () => {};
+    Promise.all([loadMotion(), import('lenis')]).then(([{ gsap, ScrollTrigger }, { default: Lenis }]) => {
+      if (cancelled) return;
+      lenis = new Lenis({ duration: 1.1, anchors: true });
+      lenis.on('scroll', ScrollTrigger.update);
+      const raf = (time) => lenis.raf(time * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+      stop = () => { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; };
+    });
+    return () => { cancelled = true; stop(); };
   }, []);
   return children;
 }

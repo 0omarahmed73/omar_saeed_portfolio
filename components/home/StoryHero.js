@@ -1,13 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CodeEye from '@/components/brand/CodeEye';
 import { BEATS } from '@/lib/story.mjs';
+import { loadMotion } from '@/lib/motion';
 import s from './story.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function StoryHero() {
   const section = useRef(null);
@@ -21,7 +18,11 @@ export default function StoryHero() {
     const svg = mark.current;
     const part = (p) => svg.querySelector(`[data-part="${p}"]`);
     const mobile = window.matchMedia('(max-width: 767px)').matches;
-    const ctx = gsap.context(() => {
+    let ctx = null;
+    let cancelled = false;
+    loadMotion().then(({ gsap }) => {
+      if (cancelled) return;
+      ctx = gsap.context(() => {
       // Beat 1 starts with the O already drawn, so the first screen is never empty.
       gsap.set(part('line'), { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.set(part('bracket-l'), { x: -70, opacity: 0 });
@@ -38,8 +39,9 @@ export default function StoryHero() {
         .to([part('bracket-l'), part('bracket-r')], { x: 0, opacity: 1 })
         .to(part('cursor'), { opacity: 1, scaleX: 1 })
         .to(part('line'), { strokeDashoffset: 0 });
-    }, section);
-    return () => ctx.revert();
+      }, section);
+    });
+    return () => { cancelled = true; ctx?.revert(); };
   }, []);
 
   return (

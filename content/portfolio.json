@@ -66,5 +66,12 @@
       "title": "B.Sc. Communication & Computer Engineering",
       "text": "Shoubra Faculty of Engineering, Benha University. GPA 3.71, Excellent with Honors."
     }
-  ]
+  ],
+  "about": {
+    "heading": "I build the systems businesses run on.",
+    "paragraphs": [
+      "I'm Omar, an Odoo developer at Plementus in Cairo. I work across the whole stack: custom modules, OWL interfaces, websites and the integrations between them."
+    ],
+    "photo": ""
+  }
 }
