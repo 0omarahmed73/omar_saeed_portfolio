@@ -1,3 +1,9 @@
-module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx}'],theme:{extend:{
-colors:{ink:'#170F1E',plum:'#714B67',teal:'#1FB5AD',paper:'#F3EEF5',mute:'#A79BB0'},
-fontFamily:{display:['var(--f-display)','var(--f-body)','sans-serif'],body:['var(--f-body)','sans-serif']}}}}
+module.exports = {
+  content: ['./app/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: { espresso: '#2A1E15', 'espresso-deep': '#1F160F', coffee: '#3A2A1E', papyrus: '#EFE6D2', sand: '#D4C5AC', copper: '#C98652', 'gold-ochre': '#E0A86A' },
+      fontFamily: { sans: ['var(--f-sans)', 'sans-serif'], mono: ['var(--f-mono)', 'monospace'] },
+    },
+  },
+};

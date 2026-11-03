@@ -3,12 +3,68 @@
     "eyebrow": "Odoo Developer / Frontend Engineer",
     "sub": "I'm Omar A. Saeed — a frontend-focused Odoo developer at Plementus. I build polished digital experiences that make complex business workflows feel simple."
   },
-  "stats": [[2, "years building with Odoo"], [14, "projects & systems"], [2, "professional certifications"]],
   "cvUrl": "https://drive.google.com/uc?export=download&id=1s18ykN_sY7OMVGj7VNVXabsPGq629ej1",
   "contact": {
     "email": "0omarahmed73@gmail.com",
     "whatsapp": "https://wa.me/201553583288",
     "linkedin": "https://linkedin.com/in/0omarahmed73",
     "github": "https://github.com/0omarahmed73"
-  }
+  },
+  "skills": {
+    "Odoo": [
+      "Custom modules",
+      "OWL 2",
+      "XML / QWeb",
+      "Client actions",
+      "ORM",
+      "Website",
+      "Odoo.sh"
+    ],
+    "Frontend": [
+      "JavaScript",
+      "React.js",
+      "Vue.js",
+      "HTML",
+      "CSS",
+      "SASS",
+      "Tailwind",
+      "Bootstrap"
+    ],
+    "Backend": [
+      "Python",
+      "Controllers",
+      "REST APIs",
+      "Node.js",
+      "PostgreSQL",
+      "MySQL"
+    ],
+    "Tools": [
+      "Git",
+      "GitHub",
+      "Vite",
+      "Figma"
+    ]
+  },
+  "timeline": [
+    {
+      "when": "Sep 2024 — now",
+      "title": "Odoo Developer · Plementus",
+      "text": "Custom modules, OWL interfaces, websites and backend integrations."
+    },
+    {
+      "when": "2025",
+      "title": "Odoo Functional Certification · FTCO",
+      "text": "Odoo workflows, modules and business customization."
+    },
+    {
+      "when": "2024",
+      "title": "Node.js Diploma · Route",
+      "text": "Express, REST APIs, JWT, MySQL and MongoDB."
+    },
+    {
+      "when": "Education",
+      "title": "B.Sc. Communication & Computer Engineering",
+      "text": "Shoubra Faculty of Engineering, Benha University. GPA 3.71, Excellent with Honors."
+    }
+  ]
 }
