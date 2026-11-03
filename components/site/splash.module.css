@@ -1,0 +1,23 @@
+/* Splash: the O appears, the brackets slide in, the name rises, the mark holds with the cursor blinking, then the screen lifts away. ~3.1s. */
+.splash { position: fixed; inset: 0; z-index: 110; cursor: pointer; animation: lift .6s 2.55s cubic-bezier(.6,0,.3,1) forwards; }
+.splash.skip { animation: lift .3s cubic-bezier(.6,0,.3,1) forwards; }
+.sky { position: absolute; inset: 0; display: grid; place-items: center; }
+.centre { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mark { width: min(220px, 52vw); height: auto; color: var(--starlight); overflow: visible; }
+.mark [data-part="o"] { transform-box: fill-box; transform-origin: center; animation: o-in .45s cubic-bezier(.2,.7,.2,1) both; }
+.mark [data-part="bracket-l"] { animation: from-left .5s .22s cubic-bezier(.2,.7,.2,1) both; }
+.mark [data-part="bracket-r"] { animation: from-right .5s .22s cubic-bezier(.2,.7,.2,1) both; }
+.mark [data-part="cursor"] { transform-box: fill-box; transform-origin: center; animation: cursor-in .2s .62s ease-out both, blink .9s .82s steps(1) infinite; }
+.name { margin: 30px 0 0; font-size: clamp(26px, 4vw, 36px); font-weight: 600; letter-spacing: -.04em; line-height: 1; animation: rise .55s .72s cubic-bezier(.2,.7,.2,1) both; }
+.nameAr { margin: 12px 0 0; font-size: clamp(17px, 2.4vw, 21px); font-weight: 300; color: var(--star); animation: rise .55s .82s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes o-in { from { opacity: 0; transform: scale(.85); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(40px); } }
+@keyframes cursor-in { from { opacity: 0; transform: scaleX(0); } }
+@keyframes blink { 50% { fill-opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes lift { to { opacity: 0; transform: translateY(-3%); visibility: hidden; } }
+
+/* No splash for reduced motion. The global reduced-motion rule also stops its animations, so it must not render at all. */
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }
