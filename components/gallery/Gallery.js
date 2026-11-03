@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Frame from './Frame';
 import Plaque from './Plaque';
-import { POSITION_KEY, readPosition, savePosition } from '@/lib/corridor.mjs';
+import { POSITION_KEY, readPosition, savePosition, stepTarget } from '@/lib/corridor.mjs';
 import { scrollToTarget } from '@/components/site/SmoothScroll';
 import { leaveTo, previousPath } from '@/components/site/RouteTransition';
 import s from './gallery.module.css';
@@ -28,7 +28,7 @@ export default function Gallery({ groups, total }) {
     if (!store) return;
     const saved = readPosition(store, groups.map((g) => g.hall.id));
     try { store.removeItem(POSITION_KEY); } catch { /* blocked storage: nothing to clear */ }
-    if (saved && previousPath()?.startsWith('/gallery/')) { setPos(saved); requestAnimationFrame(() => scrollToTarget(corridor.current, { offset: -76, immediate: true })); }
+    if (saved && previousPath()?.startsWith('/gallery/')) { setPos(saved); requestAnimationFrame(() => scrollToTarget(corridor.current, { immediate: true })); }
   }, [groups]);
 
   useEffect(() => {
@@ -36,14 +36,15 @@ export default function Gallery({ groups, total }) {
     if (el) el.scrollLeft = pos.progress * (el.scrollWidth - el.clientWidth);
   }, [pos]);
 
-  const enter = () => scrollToTarget(corridor.current, { offset: -76 });
-  const goHall = (hall) => { setPos({ hall, progress: 0 }); scrollToTarget(corridor.current, { offset: -76 }); };
+  // The corridor's scroll-margin-top already clears the sticky top bar, so no extra offset here.
+  const enter = () => scrollToTarget(corridor.current);
+  const goHall = (hall) => { setPos({ hall, progress: 0 }); scrollToTarget(corridor.current); };
   const step = (dir) => {
     const el = rail.current;
-    const item = el?.querySelector('li');
-    if (!item) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    el.scrollBy({ left: dir * (item.offsetWidth + gap), behavior: reduced() ? 'auto' : 'smooth' });
+    if (!el) return;
+    const frames = [...el.children].map((li) => ({ left: li.offsetLeft, width: li.offsetWidth }));
+    const left = stepTarget(frames, el, dir);
+    if (left != null) el.scrollTo({ left, behavior: reduced() ? 'auto' : 'smooth' });
   };
 
   const open = (e, work) => {
@@ -86,7 +87,7 @@ export default function Gallery({ groups, total }) {
           <i aria-hidden="true" />
           <div aria-live="polite">
             <small className="mono">Hall {group.hall.num}</small>
-            <strong id="hall-name">{group.hall.name}</strong>
+            <h2 id="hall-name">{group.hall.name}</h2>
             <span lang="ar" dir="rtl">{group.hall.nameAr}</span>
           </div>
           <i aria-hidden="true" />

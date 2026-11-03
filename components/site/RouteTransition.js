@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { scrollToTarget } from './SmoothScroll';
+import { loadMotion } from '@/lib/motion';
 
 const LEAVE_MS = 380;
 let safety = null;
@@ -29,10 +30,24 @@ export default function RouteTransition() {
 
   // A new route rendered: jump to its top (or its #anchor) without Lenis gliding from the old position, then lift the veil.
   useEffect(() => {
-    const anchor = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    scrollToTarget(anchor || 0, { immediate: true, offset: anchor ? -76 : 0 });
-    requestAnimationFrame(lift);
     shownPath = pathname;
+    const anchor = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!anchor) {
+      scrollToTarget(0, { immediate: true });
+      requestAnimationFrame(lift);
+      return;
+    }
+    // Content above an anchor grows once GSAP loads (the home story adds its pinned scroll space), so keep the veil
+    // down until ScrollTrigger has laid out, then jump. Reduced motion never pins, so it can jump straight away.
+    let cancelled = false;
+    const jump = () => {
+      if (cancelled) return;
+      scrollToTarget(anchor, { immediate: true }); // [id] scroll-margin-top clears the top bar
+      requestAnimationFrame(lift);
+    };
+    if (reduced()) jump();
+    else loadMotion().then(({ ScrollTrigger }) => requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(); }));
+    return () => { cancelled = true; };
   }, [pathname]);
 
   useEffect(() => {

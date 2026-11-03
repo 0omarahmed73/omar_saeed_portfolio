@@ -6,7 +6,8 @@ import { loadMotion } from '@/lib/motion';
 let lenis = null;
 // Scroll to a pixel offset or element, smoothly when Lenis is running.
 export function scrollToTarget(target, opts = {}) {
-  if (lenis) lenis.scrollTo(target, opts);
+  // Re-measure first: content may have grown since Lenis last looked (e.g. a pin spacer), and Lenis clamps to its stale limit.
+  if (lenis) { lenis.resize(); lenis.scrollTo(target, opts); }
   else if (typeof target === 'number') window.scrollTo({ top: target });
   else target?.scrollIntoView?.();
 }

@@ -19,7 +19,7 @@
 .scrollCue i { color: var(--star); font-style: normal; font-size: 20px; animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(6px); } }
 
-.corridor { height: calc(100svh - 76px); min-height: 700px; scroll-margin-top: 76px; overflow: hidden; position: relative; background: linear-gradient(180deg, var(--night-deep) 0 18%, var(--night) 18% 72%, #061126 72%); }
+.corridor { height: calc(100svh - 76px); min-height: 700px; overflow: hidden; position: relative; background: linear-gradient(180deg, var(--night-deep) 0 18%, var(--night) 18% 72%, #061126 72%); }
 .ceiling { position: absolute; inset: 0 0 82%; background: radial-gradient(ellipse at 50% 100%, rgba(46,92,153,.6), transparent 45%), repeating-linear-gradient(12deg, transparent 0 70px, rgba(46,92,153,.05) 72px 76px, transparent 80px 130px); border-bottom: 1px solid rgba(185,201,228,.1); }
 .backWall { position: absolute; left: 50%; top: 18%; bottom: 28%; width: 16%; transform: translateX(-50%); background: #081832; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); opacity: .55; }
 .backWall span { position: absolute; width: 18%; height: 42%; left: 41%; bottom: 0; background: #030b19; }
@@ -27,7 +27,7 @@
 .hallSign > i { width: 1px; height: 46px; background: var(--starlight); opacity: .5; }
 .hallSign > div { margin-top: 35px; min-height: 67px; width: calc(100% - 60px); padding: 10px 18px; background: var(--night); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; box-shadow: 0 7px 20px #0007; }
 .hallSign small { font-size: 11px; color: var(--star); letter-spacing: .12em; text-transform: uppercase; }
-.hallSign strong { text-align: center; font-size: 14px; letter-spacing: .03em; }
+.hallSign h2 { margin: 0; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: .03em; }
 .hallSign span { color: var(--sky); font-size: 14px; }
 
 .rail { list-style: none; margin: 0; position: absolute; z-index: 3; inset: 19% 0 14%; padding: 0 9vw; display: flex; align-items: center; column-gap: clamp(70px, 9vw, 150px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
