@@ -79,6 +79,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .footer-row > img { width: 56px; height: auto; }
 .footer-row p { margin: 0; color: var(--sky); font-size: 13px; line-height: 1.8; font-weight: 300; }
 .footer-talk { border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14px; text-decoration: none; }
+/* Keep the CV button and the conversation link on the right, even when they wrap onto their own line. */
+.footer-cta > .pill, .footer-talk { margin-left: auto; }
 .footer-talk span { color: var(--star); margin-left: 20px; }
 .footer-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
 .footer-links a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
