@@ -10,7 +10,17 @@ const CodeEye = forwardRef(function CodeEye({ parts = ['o', 'brackets', 'cursor'
       {has('brackets') && <path data-part="bracket-r" d="M268 126L342 200L268 274" />}
       {has('o') && <circle data-part="o" cx="200" cy="200" r="62" pathLength="1" />}
       {has('cursor') && <rect data-part="cursor" x="176" y="292" width="48" height="10" rx="3" fill="#C98652" stroke="none" />}
-      {withLine && <path data-part="line" d="M200 310V436" strokeWidth="3" pathLength="1" />}
+      {withLine && (
+        <>
+          <defs>
+            <linearGradient id="code-eye-line" gradientUnits="userSpaceOnUse" x1="0" y1="310" x2="0" y2="436">
+              <stop offset="0" stopColor="#C98652" stopOpacity="0.9" />
+              <stop offset="1" stopColor="#C98652" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path data-part="line" d="M200 310V436" stroke="url(#code-eye-line)" strokeWidth="2" pathLength="1" />
+        </>
+      )}
     </svg>
   );
 });

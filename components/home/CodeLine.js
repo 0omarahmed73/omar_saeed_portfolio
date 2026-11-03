@@ -28,8 +28,8 @@ export default function CodeLine({ children }) {
 
   return (
     <div ref={wrap} style={{ position: 'relative' }}>
-      <div aria-hidden="true" style={{ position: 'absolute', left: 'max(16px, calc((100% - var(--max)) / 2 + var(--gutter)))', top: 0, bottom: 0, width: 3 }}>
-        <div ref={line} style={{ position: 'absolute', inset: 0, background: 'var(--papyrus)', borderRadius: 2 }} />
+      <div aria-hidden="true" style={{ position: 'absolute', left: 'max(16px, calc((100% - var(--max)) / 2 + var(--gutter)))', top: 0, bottom: 0, width: 2 }}>
+        <div ref={line} style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(201,134,82,0), rgba(201,134,82,.55) 12%, rgba(201,134,82,.55) 88%, rgba(201,134,82,0))', borderRadius: 2 }} />
         <div ref={head} style={{ position: 'absolute', top: '100%', left: -8, width: 19, height: 6, borderRadius: 2, background: 'var(--copper)', transform: 'translateY(-50%)' }} />
       </div>
       {children}
