@@ -54,7 +54,7 @@
 | `components/home/StoryHero.js`, `CodeLine.js`, `About.js` | Homepage pieces |
 | `components/gallery/Corridor.js`, `Frame.js`, `Plaque.js`, `HallSign.js`, `FloorPlan.js`, `WorkList.js`, `Atmosphere.js` | Gallery pieces |
 | `components/work/Screenshots.js` | Work-page screenshot viewer |
-| `public/brand/` | Code-eye SVGs (`code-eye-ivory.svg`, `code-eye-espresso.svg`, `code-eye-small-ivory.svg`); favicons go to `app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`) |
+| `public/brand/` | Code-eye SVGs (`code-eye-ivory.svg`, `code-eye-night.svg`, `code-eye-small-ivory.svg`); favicons go to `app/` (`icon.svg`, `favicon.ico`, `apple-icon.png`) |
 | `public/works/<slug>/` | `cover.webp` (1600w), `cover-800.webp`, further shots |
 | `scripts/capture-shots.mjs` | Dev-only screenshot capture |
 | `tests/*.test.mjs` | Unit tests; run with `npm test` |
@@ -178,7 +178,7 @@ test('frameImage returns null without images and an 800 variant with', () => {
 
 **Files:**
 - Delete: `components/atlas/`, `components/Network.js`, `components/Splash.js`, `app/atlas.css`, `app/pantheon.css`, `app/splash.css`, `public/atlas/`, `app/icon.svg`, `lib/data.js` (after Task 1 owns the content; move `skills` and timeline into `content/portfolio.json` as `skills` and `timeline`)
-- Create: `public/brand/code-eye-ivory.svg`, `public/brand/code-eye-espresso.svg`, `public/brand/code-eye-small-ivory.svg` (from `../logo/final/svg/`), `app/icon.svg` (= `logo/final/favicon/favicon.svg`, the small code eye), `app/favicon.ico`, `app/apple-icon.png`, `components/site/TopBar.js`, `components/site/SmoothScroll.js`, `components/site/SiteFooter.js`
+- Create: `public/brand/code-eye-ivory.svg`, `public/brand/code-eye-night.svg`, `public/brand/code-eye-small-ivory.svg` (from `../logo/final/svg/`), `app/icon.svg` (= `logo/final/favicon/favicon.svg`, the small code eye), `app/favicon.ico`, `app/apple-icon.png`, `components/site/TopBar.js`, `components/site/SmoothScroll.js`, `components/site/SiteFooter.js`
 - Modify: `app/globals.css` (rewrite), `app/layout.js`, `components/site/CommandPalette.js` (moved out of `app/page.js`), `tailwind.config.js` (colors → the tokens; fonts → `var(--f-sans)`, `var(--f-mono)`)
 
 **Interfaces:**

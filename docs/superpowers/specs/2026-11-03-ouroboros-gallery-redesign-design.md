@@ -45,7 +45,7 @@ The whole site uses a **Starry Night** palette (after Van Gogh, chosen by Omar):
 | `--stone` | `#3A4A63` | Secondary text on starlight plaques |
 
 - **Type:** Alexandria (Arabic + Latin; 300 / 400 / 600) and JetBrains Mono (code accents), both self-hosted through `next/font/google`.
-- **Logo:** the code-eye SVGs from the brand kit (`logo/final/svg/`: `code-eye-ivory.svg` on espresso, `code-eye-espresso.svg` on ivory, `code-eye-small-*.svg` with heavier strokes for 32 px and below), copied into `public/brand/`. The favicon set (small variant) replaces `app/icon.svg`.
+- **Logo:** the code-eye SVGs from the brand kit (`logo/final/svg/`: `code-eye-ivory.svg` on espresso, `code-eye-night.svg` on ivory, `code-eye-small-*.svg` with heavier strokes for 32 px and below), copied into `public/brand/`. The favicon set (small variant) replaces `app/icon.svg`.
 - **Voice:** calm and exact. One code line is used as a signature: `while (true) { learn(); build(); ship(); }`.
 
 ## 3. Information architecture
