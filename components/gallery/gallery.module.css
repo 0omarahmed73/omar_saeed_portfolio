@@ -3,6 +3,9 @@
 .entrance { min-height: calc(100svh - 76px); display: flex; align-items: center; padding: 90px 8vw 120px; }
 .entranceCopy { margin-left: 8vw; }
 .entranceCopy h1 { font-size: clamp(64px, 8.1vw, 120px); line-height: .86; letter-spacing: -.065em; margin: 32px 0 0; font-weight: 600; }
+.entranceCopy > * { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
+.entranceCopy > :nth-child(2) { animation-delay: .08s; } .entranceCopy > :nth-child(3) { animation-delay: .18s; } .entranceCopy > :nth-child(4) { animation-delay: .26s; }
+.miniMap { animation: rise-in .9s .34s cubic-bezier(.2,.7,.2,1) both; }
 .arabicTitle { font-size: 26px; font-weight: 300; color: var(--star); margin: 26px 0 0; }
 .intro { color: var(--sky); font-weight: 300; line-height: 1.8; font-size: 15px; margin: 25px 0 0; }
 .miniMap { position: absolute; right: 9vw; bottom: 22vh; width: 250px; }
@@ -72,10 +75,10 @@
 .walk button:hover { background: var(--night); color: var(--moon); }
 
 .approach { position: absolute; z-index: 30; inset: 0; background: #030917dd; display: grid; place-items: center; animation: fadeIn .5s both; }
-.approach > div { width: min(700px, 80vw); position: relative; animation: approach .65s ease-in both; }
+.approach > div { width: min(700px, 80vw); position: relative; animation: approach .6s cubic-bezier(.5,0,.3,1) both; }
 .approach p { position: absolute; bottom: 8%; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--moon); }
 @keyframes fadeIn { from { background: transparent; } }
-@keyframes approach { from { transform: scale(.35); opacity: .2; } to { transform: scale(1.05); opacity: 1; } }
+@keyframes approach { from { transform: scale(.4); opacity: .2; } to { transform: scale(1.04); opacity: 1; } }
 
 .index { padding: 120px 10vw; background: var(--night); }
 .index h2 { font-size: clamp(42px, 6vw, 78px); letter-spacing: -.06em; line-height: 1; margin: 22px 0 70px; font-weight: 600; }

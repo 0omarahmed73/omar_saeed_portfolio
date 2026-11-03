@@ -7,6 +7,7 @@ import Frame from './Frame';
 import Plaque from './Plaque';
 import { POSITION_KEY, readPosition, savePosition } from '@/lib/corridor.mjs';
 import { scrollToTarget } from '@/components/site/SmoothScroll';
+import { leaveTo, previousPath } from '@/components/site/RouteTransition';
 import s from './gallery.module.css';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,7 +28,7 @@ export default function Gallery({ groups, total }) {
     if (!store) return;
     const saved = readPosition(store, groups.map((g) => g.hall.id));
     try { store.removeItem(POSITION_KEY); } catch { /* blocked storage: nothing to clear */ }
-    if (saved) { setPos(saved); requestAnimationFrame(() => scrollToTarget(corridor.current, { offset: -76 })); }
+    if (saved && previousPath()?.startsWith('/gallery/')) { setPos(saved); requestAnimationFrame(() => scrollToTarget(corridor.current, { offset: -76, immediate: true })); }
   }, [groups]);
 
   useEffect(() => {
@@ -52,8 +53,10 @@ export default function Gallery({ groups, total }) {
     if (store) savePosition(store, { hall: pos.hall, progress: max > 0 ? el.scrollLeft / max : 0 });
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduced()) return;
     e.preventDefault();
+    if (work.image) new Image().src = work.image.src; // warm the large screenshot so the work page opens with it
     setApproaching(work);
-    setTimeout(() => router.push(`/gallery/${work.slug}`), 620);
+    // The frame zooms toward you, then the night veil takes over and the work page opens beneath it.
+    setTimeout(() => leaveTo(router, `/gallery/${work.slug}`, 340), 420);
   };
 
   return (
@@ -91,7 +94,7 @@ export default function Gallery({ groups, total }) {
         <ul ref={rail} className={s.rail} key={group.hall.id}>
           {group.works.map((w) => (
             <li key={w.slug} className={w.frame === 'large' ? s.large : undefined}>
-              <Link href={`/gallery/${w.slug}`} className={s.artwork} onClick={(e) => open(e, w)} aria-label={`View ${w.title}`}>
+              <Link href={`/gallery/${w.slug}`} className={s.artwork} data-transition="none" onClick={(e) => open(e, w)} aria-label={`View ${w.title}`}>
                 <Frame work={w} />
                 <span className={`mono ${s.stepCloser}`} aria-hidden="true">Step closer <b>→</b></span>
                 <Plaque work={w} />

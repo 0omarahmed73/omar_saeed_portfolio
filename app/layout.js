@@ -5,6 +5,7 @@ import { getGroups } from '@/lib/works.mjs';
 import TopBar from '@/components/site/TopBar';
 import SmoothScroll from '@/components/site/SmoothScroll';
 import CommandPalette from '@/components/site/CommandPalette';
+import RouteTransition from '@/components/site/RouteTransition';
 
 const sans = Alexandria({ subsets: ['arabic', 'latin'], weight: ['300', '400', '600'], variable: '--f-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--f-mono' });
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
         <TopBar cvUrl={portfolio.cvUrl} />
         <SmoothScroll>{children}</SmoothScroll>
         <CommandPalette commands={commands} />
+        <RouteTransition />
       </body>
     </html>
   );

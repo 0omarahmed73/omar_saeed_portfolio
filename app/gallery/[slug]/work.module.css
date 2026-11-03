@@ -1,14 +1,17 @@
 .page { min-height: 100vh; }
 .heading { padding: 60px 9vw 50px; }
+.heading > div > * { animation: rise-in .8s cubic-bezier(.2,.7,.2,1) both; }
+.heading > div > :nth-child(2) { animation-delay: .06s; } .heading > div > :nth-child(3) { animation-delay: .12s; }
 .back { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; color: var(--sky); text-decoration: none; margin-bottom: 40px; }
 .heading h1 { font-size: clamp(44px, 7vw, 100px); line-height: 1; letter-spacing: -.055em; max-width: 1100px; margin: 20px 0 0; font-weight: 600; }
 .heading h1 span { font-weight: 300; color: var(--star); font-size: .5em; letter-spacing: 0; }
 .stage { min-height: 620px; display: grid; place-items: center; padding: 90px 10vw; background: radial-gradient(ellipse at center top, rgba(245,215,110,.16), transparent 58%), var(--night-deep); }
-.detail { width: min(900px, 80vw); padding-top: 0; pointer-events: none; }
+.detail { width: min(900px, 80vw); padding-top: 0; pointer-events: none; animation: frame-in 1s .1s cubic-bezier(.2,.7,.2,1) both; }
 .detail > div:nth-child(2) { padding: 22px; box-shadow: 15px 24px 50px #000c, inset 0 0 0 4px #20396a, inset 0 0 0 10px #060c1b; }
 .detail > div:nth-child(2) > div { padding: 12px; }
 .detail > div:nth-child(2) > div > div { padding: 28px; }
 .detail > div:first-child { top: -90px; height: 120%; }
+.details > * { animation: rise-in .9s .3s cubic-bezier(.2,.7,.2,1) both; }
 .details { padding: 110px 10vw; display: grid; grid-template-columns: 1.6fr 1fr; gap: 10vw; }
 .text { max-width: 640px; margin: 24px 0 0; color: var(--sky); font-size: 18px; line-height: 1.8; font-weight: 300; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px; }

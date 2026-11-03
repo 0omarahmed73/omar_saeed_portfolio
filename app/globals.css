@@ -82,6 +82,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .footer-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--sky); border-top: 1px solid var(--cobalt); padding-top: 22px; }
 .footer-base .mono b { color: var(--star); font-weight: 400; }
 
+/* Route transition: a night veil under the top bar fades in before navigating and lifts on the new page. */
+.route-veil { position: fixed; inset: 0; z-index: 39; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 0%, rgba(46,92,153,.35), transparent 60%), var(--night-deep); transition: opacity .6s cubic-bezier(.4,0,.2,1); }
+.is-leaving .route-veil { opacity: 1; pointer-events: auto; transition-duration: .36s; }
+/* Content entering a page: rises gently. Only opacity and transform on leaf blocks, so sticky and pinned elements keep working. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes frame-in { from { opacity: 0; transform: scale(1.04); } }
+
 /* Command palette */
 .palette-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(4, 10, 24, .75); display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
 .palette { width: min(560px, 100%); background: var(--cobalt); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
