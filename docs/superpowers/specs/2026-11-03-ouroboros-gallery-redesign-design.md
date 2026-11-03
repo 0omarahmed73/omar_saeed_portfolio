@@ -32,10 +32,10 @@ The whole site is one warm espresso-brown world (chosen by Omar over a light hom
 
 | Token | Value | Use |
 |---|---|---|
-| `--espresso` | `#2A1E15` | Ground of every page |
-| `--espresso-deep` | `#1F160F` | Footer, featured panels, gallery shadows and floor |
-| `--coffee` | `#3A2A1E` | Cards, story panels, floor highlights |
-| `--frame` | `#22180F` | Picture-frame wood in the gallery |
+| `--espresso` | `#1F160F` | Ground of every page |
+| `--espresso-deep` | `#160F0A` | Footer, featured panels, gallery shadows and floor |
+| `--coffee` | `#2A1E15` | Cards, story panels, floor highlights |
+| `--frame` | `#180F09` | Picture-frame wood in the gallery |
 | `--papyrus` | `#EFE6D2` | Body text, the mark (cream version), museum plaques and hall signs |
 | `--sand` | `#D4C5AC` | Secondary text on brown |
 | `--gold-ochre` | `#E0A86A` | One accent per view: links on hover, labels |

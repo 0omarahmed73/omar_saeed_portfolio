@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --espresso: #2A1E15;
-  --espresso-deep: #1F160F;
-  --coffee: #3A2A1E;
-  --frame: #22180F;
+  --espresso: #1F160F;
+  --espresso-deep: #160F0A;
+  --coffee: #2A1E15;
+  --frame: #180F09;
   --papyrus: #EFE6D2;
   --sand: #D4C5AC;
   --gold-ochre: #E0A86A;
   --copper: #C98652;
   --ochre: #B5452C;
   --stone: #4A443C;
-  --line: #5E4634;
+  --line: #4A3627;
   --max: 1280px;
   --gutter: clamp(16px, 4vw, 32px);
 }

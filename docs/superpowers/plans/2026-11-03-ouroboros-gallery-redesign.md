@@ -14,7 +14,7 @@
 
 - No new runtime dependencies. No framework upgrades. Dev-only scripts may use tools already on the machine (`google-chrome`, ImageMagick `convert`).
 - Before writing routing, metadata, `generateStaticParams`, `notFound` or font code, read the matching guide in `node_modules/next/dist/docs/` (per `AGENTS.md`). This Next.js has breaking changes.
-- Palette tokens, exactly: `--espresso #2A1E15`, `--espresso-deep #1F160F`, `--coffee #3A2A1E`, `--frame #22180F`, `--papyrus #EFE6D2`, `--sand #D4C5AC`, `--gold-ochre #E0A86A`, `--copper #C98652` (the mark's cursor and the code line), `--ochre #B5452C` (on papyrus only), `--stone #4A443C` (on papyrus only).
+- Palette tokens, exactly: `--espresso #1F160F`, `--espresso-deep #160F0A`, `--coffee #2A1E15`, `--frame #180F09`, `--papyrus #EFE6D2`, `--sand #D4C5AC`, `--gold-ochre #E0A86A`, `--copper #C98652` (the mark's cursor and the code line), `--ochre #B5452C` (on papyrus only), `--stone #4A443C` (on papyrus only).
 - Fonts: Alexandria (300, 400, 600; subsets `arabic`, `latin`) and JetBrains Mono (400), via `next/font/google`.
 - Site language is English with Arabic accents; Arabic runs get `lang="ar" dir="rtl"`.
 - Copy: never invent facts. Empty optional fields (`year`, `titleAr`, `role`) are hidden, never shown as placeholders on the live site.
