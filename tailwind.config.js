@@ -2,7 +2,7 @@ module.exports = {
   content: ['./app/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
   theme: {
     extend: {
-      colors: { espresso: '#1F160F', 'espresso-deep': '#160F0A', coffee: '#2A1E15', papyrus: '#EFE6D2', sand: '#D4C5AC', copper: '#C98652', 'gold-ochre': '#E0A86A' },
+      colors: { night: '#0B1E3F', 'night-deep': '#07142B', cobalt: '#163A6B', starlight: '#F2EBD3', sky: '#B9C9E4', star: '#F2C94C', moon: '#F5D76E' },
       fontFamily: { sans: ['var(--f-sans)', 'sans-serif'], mono: ['var(--f-mono)', 'monospace'] },
     },
   },

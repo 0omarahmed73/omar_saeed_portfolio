@@ -28,20 +28,21 @@ In the first five seconds a visitor should feel: **this person is creative, this
 
 ## 2. Brand system
 
-The whole site is one warm espresso-brown world (chosen by Omar over a light homepage).
+The whole site uses a **Starry Night** palette (after Van Gogh, chosen by Omar): deep night blues, cobalt swirls, starlight cream and one star-yellow accent. (Earlier espresso-brown drafts are superseded.)
 
 | Token | Value | Use |
 |---|---|---|
-| `--espresso` | `#1F160F` | Ground of every page |
-| `--espresso-deep` | `#160F0A` | Footer, featured panels, gallery shadows and floor |
-| `--coffee` | `#2A1E15` | Cards, story panels, floor highlights |
-| `--frame` | `#180F09` | Picture-frame wood in the gallery |
-| `--papyrus` | `#EFE6D2` | Body text, the mark (cream version), museum plaques and hall signs |
-| `--sand` | `#D4C5AC` | Secondary text on brown |
-| `--gold-ochre` | `#E0A86A` | One accent per view: links on hover, labels |
-| `--copper` | `#C98652` | The mark's cursor, the code line's cursor, thin rules in lockups |
-| `--ochre` | `#B5452C` | Accent on papyrus only (plaque and sign numbers); too dark for text on brown |
-| `--stone` | `#4A443C` | Secondary text on papyrus plaques |
+| `--night` | `#0B1E3F` | Ground of every page |
+| `--night-deep` | `#07142B` | Footer, gallery floor and shadows |
+| `--cobalt` | `#163A6B` | Cards, story panels, surfaces |
+| `--frame` | `#0A1530` | Picture-frame wood in the gallery |
+| `--starlight` | `#F2EBD3` | Body text, the mark, museum plaques and hall signs |
+| `--sky` | `#B9C9E4` | Secondary text on night blue |
+| `--star` | `#F2C94C` | The one accent: the mark's cursor, the code line, key labels |
+| `--moon` | `#F5D76E` | Hover and focus |
+| `--line` | `#2E5C99` | Borders and rules |
+| `--ochre` | `#B5452C` | Small numbers on starlight plaques only |
+| `--stone` | `#3A4A63` | Secondary text on starlight plaques |
 
 - **Type:** Alexandria (Arabic + Latin; 300 / 400 / 600) and JetBrains Mono (code accents), both self-hosted through `next/font/google`.
 - **Logo:** the code-eye SVGs from the brand kit (`logo/final/svg/`: `code-eye-ivory.svg` on espresso, `code-eye-espresso.svg` on ivory, `code-eye-small-*.svg` with heavier strokes for 32 px and below), copied into `public/brand/`. The favicon set (small variant) replaces `app/icon.svg`.
@@ -51,9 +52,9 @@ The whole site is one warm espresso-brown world (chosen by Omar over a light hom
 
 | Route | Purpose | Theme |
 |---|---|---|
-| `/` | Hero story, About me, slim footer | Espresso |
-| `/gallery` | Museum corridor with three halls | Espresso, spotlit |
-| `/gallery/[slug]` | One work: screenshots, full plaque, links | Espresso |
+| `/` | Hero story, About me, slim footer | Night blue |
+| `/gallery` | Museum corridor with three halls | Night blue, starlit |
+| `/gallery/[slug]` | One work: screenshots, full plaque, links | Night blue |
 
 Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and the ⌘K command palette (kept, its commands updated to the new routes and to every work by name).
 
@@ -161,7 +162,7 @@ All works move from the positional arrays in `lib/data.js` into one file, `conte
 - **Removed:** `components/atlas/*`, `components/Network.js`, `components/Splash.js`, `app/atlas.css`, `app/pantheon.css`, `app/splash.css`, `public/atlas/*` (including `atlas.glb`), the Atlas/Anubis CC BY credit, and the Cormorant / Instrument Sans / Bricolage / Inter fonts. `prototypes/pantheon/` is kept as history but excluded from the build (it already is).
 - **Client vs server:** pages are server components; the hero, code line, corridor and WebGL layer are client components loaded with `dynamic()` where they are heavy (Three.js only on `/gallery`).
 - **Performance budget:** homepage under 200 KB JS gzipped excluding fonts; gallery initial load without Three.js, Three.js chunk loaded after first paint; Lighthouse performance ≥ 85 on mobile for `/` and `/gallery`.
-- **Accessibility:** WCAG 2.2 AA contrast (papyrus and sand text on espresso; red ochre only on papyrus, never as text on brown), visible focus, skip link to "All works", `prefers-reduced-motion` honored everywhere, all images with alt text from the work title and a short description.
+- **Accessibility:** WCAG 2.2 AA contrast (starlight and sky text on night blue; red ochre only on starlight plaques), visible focus, skip link to "All works", `prefers-reduced-motion` honored everywhere, all images with alt text from the work title and a short description.
 
 ## 9. Content still needed from Omar
 
