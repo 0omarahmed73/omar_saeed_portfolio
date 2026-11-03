@@ -26,13 +26,19 @@ In the first five seconds a visitor should feel: **this person is creative, this
 
 ## 2. Brand system
 
+The whole site is one warm espresso-brown world (chosen by Omar over a light homepage).
+
 | Token | Value | Use |
 |---|---|---|
-| `--papyrus` | `#EFE6D2` | Homepage ground; light text in the gallery |
-| `--ink` | `#1C1A17` | Text and mark on papyrus; gallery ground |
-| `--ochre` | `#B5452C` | The snake's eye, rules, one accent per view |
-| `--stone` | `#4A443C` | Secondary text on papyrus |
-| `--stone-light` | `#CFC5B0` | Secondary text on ink |
+| `--espresso` | `#2A1E15` | Ground of every page |
+| `--espresso-deep` | `#1F160F` | Footer, featured panels, gallery shadows and floor |
+| `--coffee` | `#3A2A1E` | Cards, story panels, floor highlights |
+| `--frame` | `#22180F` | Picture-frame wood in the gallery |
+| `--papyrus` | `#EFE6D2` | Body text, the mark (cream version), museum plaques and hall signs |
+| `--sand` | `#D4C5AC` | Secondary text on brown |
+| `--gold-ochre` | `#E0A86A` | One accent per view: links on hover, the snake line's eye, labels |
+| `--ochre` | `#B5452C` | Accent on papyrus only (plaque and sign numbers); too dark for text on brown |
+| `--stone` | `#4A443C` | Secondary text on papyrus plaques |
 
 - **Type:** Alexandria (Arabic + Latin; 300 / 400 / 600) and JetBrains Mono (code accents), both self-hosted through `next/font/google`.
 - **Logo:** the Ouroboros SVGs from the brand kit (`logo/final/svg/`), copied into `public/brand/`. The favicon set replaces `app/icon.svg`.
@@ -42,9 +48,9 @@ In the first five seconds a visitor should feel: **this person is creative, this
 
 | Route | Purpose | Theme |
 |---|---|---|
-| `/` | Hero story, About me, slim footer | Light (papyrus) |
-| `/gallery` | Museum corridor with three halls | Dark (ink, spotlit) |
-| `/gallery/[slug]` | One work: screenshots, full plaque, links | Dark |
+| `/` | Hero story, About me, slim footer | Espresso |
+| `/gallery` | Museum corridor with three halls | Espresso, spotlit |
+| `/gallery/[slug]` | One work: screenshots, full plaque, links | Espresso |
 
 Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and the ⌘K command palette (kept, its commands updated to the new routes and to every work by name).
 
@@ -64,7 +70,7 @@ Global: a small top bar with the mark (links to `/`), **Gallery**, **CV**, and t
 
 ### 4.2 The snake line
 
-After the hero, the uncoiled body becomes a thin ink line (with the ochre eye as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends by curling into the footer's "Enter the gallery" link.
+After the hero, the uncoiled body becomes a thin papyrus line (with a gold-ochre eye as its leading point) that runs down the left side of the page and is drawn as you scroll (`stroke-dashoffset` scrub). It ends by curling into the footer's "Enter the gallery" link.
 
 ### 4.3 About me
 
@@ -98,7 +104,7 @@ After the hero, the uncoiled body becomes a thin ink line (with the ochre eye as
 
 ### 5.3 Frame and plaque
 
-- **Frame:** a thin ink-and-papyrus museum frame with a mat, holding the project's cover screenshot (WebP, lazy-loaded, fixed aspect ratio per frame to avoid layout shift). Larger works (MOC, Etatwir, TAIF, WASHIJ) hang in larger frames.
+- **Frame:** a dark wood (`--frame`) museum frame with a papyrus mat, holding the project's cover screenshot (WebP, lazy-loaded, fixed aspect ratio per frame to avoid layout shift). Larger works (MOC, Etatwir, TAIF, WASHIJ) hang in larger frames.
 - **Plaque** (beside the frame): English title, Arabic title, year, client, "Medium:" tech stack, one-line description. Real text, readable at a glance.
 
 ### 5.4 Stepping closer
@@ -152,7 +158,7 @@ All works move from the positional arrays in `lib/data.js` into one file, `conte
 - **Removed:** `components/atlas/*`, `components/Network.js`, `components/Splash.js`, `app/atlas.css`, `app/pantheon.css`, `app/splash.css`, `public/atlas/*` (including `atlas.glb`), the Atlas/Anubis CC BY credit, and the Cormorant / Instrument Sans / Bricolage / Inter fonts. `prototypes/pantheon/` is kept as history but excluded from the build (it already is).
 - **Client vs server:** pages are server components; the hero, snake line, corridor and WebGL layer are client components loaded with `dynamic()` where they are heavy (Three.js only on `/gallery`).
 - **Performance budget:** homepage under 200 KB JS gzipped excluding fonts; gallery initial load without Three.js, Three.js chunk loaded after first paint; Lighthouse performance ≥ 85 on mobile for `/` and `/gallery`.
-- **Accessibility:** WCAG 2.2 AA contrast (ochre is used for accents and the eye, not body text on ink), visible focus, skip link to "All works", `prefers-reduced-motion` honored everywhere, all images with alt text from the work title and a short description.
+- **Accessibility:** WCAG 2.2 AA contrast (papyrus and sand text on espresso; red ochre only on papyrus, never as text on brown), visible focus, skip link to "All works", `prefers-reduced-motion` honored everywhere, all images with alt text from the work title and a short description.
 
 ## 9. Content still needed from Omar
 
