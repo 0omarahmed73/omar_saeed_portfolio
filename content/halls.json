@@ -1,0 +1,5 @@
+[
+  { "id": "systems", "order": 1, "num": "I", "name": "The Hall of Systems", "nameAr": "قاعة الأنظمة" },
+  { "id": "web", "order": 2, "num": "II", "name": "The Hall of the Web", "nameAr": "قاعة الويب" },
+  { "id": "workshop", "order": 3, "num": "III", "name": "The Workshop", "nameAr": "الورشة" }
+]
