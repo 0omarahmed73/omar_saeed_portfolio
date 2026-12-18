@@ -17,7 +17,9 @@
     "description": "Contributed to a full internal operations system covering maintenance and hospitality, including Figma-based kitchen and kiosk interfaces, a POS-style Odoo app, mobile APIs and real-time Firebase notifications.",
     "links": {},
     "frame": "large",
-    "images": []
+    "images": [
+      "/works/moc/cover.webp"
+    ]
   },
   {
     "slug": "plementus",
@@ -36,7 +38,9 @@
     "description": "Developed the company website from scratch and built an internal team dashboard with task stages, performance charts, role-based views and live frontend/backend integration.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/plementus/cover.webp"
+    ]
   },
   {
     "slug": "nob",
@@ -55,7 +59,9 @@
     "description": "Created a complete employee dashboard to bring employee information and workflows into a focused, usable interface.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/nob/cover.webp"
+    ]
   },
   {
     "slug": "joviality",
@@ -75,7 +81,9 @@
     "description": "Built the Face ID attendance module for an Odoo deployment, using on-device face recognition (face-api.js) to bring automated identity checks into an operational attendance workflow.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/joviality/cover.webp"
+    ]
   },
   {
     "slug": "egyptwood",
@@ -117,7 +125,9 @@
     "description": "Created a real-estate masterplan experience and developed phone-notes widgets to support property workflows and everyday team interactions.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/marseilia/cover.webp"
+    ]
   },
   {
     "slug": "mrc",
@@ -136,7 +146,9 @@
     "description": "Upgraded the login portal to Odoo 18, adapting the authentication experience to the newer Odoo version.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/mrc/cover.webp"
+    ]
   },
   {
     "slug": "etatwir",
@@ -330,7 +342,9 @@
     },
     "frame": "large",
     "images": [
-      "/works/taif/cover.webp"
+      "/works/taif/cover.webp",
+      "/works/taif/showcase.webp",
+      "/works/taif/features.webp"
     ]
   },
   {
@@ -379,7 +393,8 @@
     },
     "frame": "normal",
     "images": [
-      "/works/rafiq/cover.webp"
+      "/works/rafiq/cover.webp",
+      "/works/rafiq/screens.webp"
     ]
   },
   {
@@ -405,7 +420,8 @@
     },
     "frame": "normal",
     "images": [
-      "/works/millennium-snake/cover.webp"
+      "/works/millennium-snake/cover.webp",
+      "/works/millennium-snake/how-to-play.webp"
     ]
   },
   {
@@ -647,13 +663,18 @@
     "title": "Mashhad",
     "titleAr": "",
     "year": null,
-    "client": "",
+    "client": "Films and series app",
     "medium": [
-      "TypeScript"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Kotlin",
+      "Jetpack Compose",
+      "Arabic RTL"
     ],
     "role": "",
-    "summary": "",
-    "description": "",
+    "summary": "An Arabic-first app for browsing films and series, built both as a responsive web app and a native Android app.",
+    "description": "An Arabic-first app for browsing films and series, built from scratch as a responsive web app (React, TypeScript, Vite) and a native Android app (Kotlin, Jetpack Compose). It has a home feed, an explore page with search and type and genre filters, title pages with seasons and episodes, My List, a profile and a player screen, all right-to-left in a dark navy and mint theme. Titles and where-to-watch links come from TMDB. A design-led MVP: playback and downloads are simulated.",
     "links": {
       "source": "https://github.com/0omarahmed73/Mashhad"
     },
