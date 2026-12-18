@@ -1,4 +1,5 @@
-// The museum: a corridor with every project framed on its walls. Scroll walks it, the pointer looks around.
+// The museum: a corridor with every project framed on its walls. Scroll walks it, the pointer looks around,
+// and the touch stick turns the head toward a wall (setTurn).
 // Pure three.js, driven by Museum.js; it never touches the page layout.
 
 const STEP = 1.7;   // distance between frames along the corridor
@@ -140,11 +141,12 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     }
   }
 
-  let progress = 0, px = 0, py = 0, focused = null, dirty = true;
+  let progress = 0, px = 0, py = 0, turn = 0, focused = null, dirty = true;
   const camPos = new THREE.Vector3(0, 1.6, START), look = new THREE.Vector3(0, 1.6, START - 5);
   const goalPos = new THREE.Vector3(), goalLook = new THREE.Vector3();
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
+  const seen = new THREE.Vector3();
 
   function update(dt) {
     if (focused) {
@@ -153,7 +155,9 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     } else {
       const z = START - progress * walk;
       goalPos.set(px * 0.5, 1.6, z);
-      goalLook.set(px * 2.2, 1.6 - py * 0.5, z - 5);
+      // Look 5 units ahead, swung by the pointer and turned up to ~54° toward a wall by the stick.
+      const yaw = turn * 0.95, dx = px * 1.7, dz = -5;
+      goalLook.set(goalPos.x + dx * Math.cos(yaw) - dz * Math.sin(yaw), 1.6 - py * 0.5, z + dx * Math.sin(yaw) + dz * Math.cos(yaw));
     }
     const k = focused ? 4 : 6;
     camPos.set(damp(camPos.x, goalPos.x, k, dt), damp(camPos.y, goalPos.y, k, dt), damp(camPos.z, goalPos.z, k, dt));
@@ -175,11 +179,24 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     walkLength: walk,
     setProgress(p) { progress = Math.min(1, Math.max(0, p)); },
     setPointer(x, y) { px = x; py = y; },
+    setTurn(t) { turn = Math.max(-1, Math.min(1, t)); },
     // The frame under a point of the canvas, as a work card, or null.
     pick(nx, ny) {
       ndc.set(nx, ny);
       raycaster.setFromCamera(ndc, camera);
       return raycaster.intersectObjects(targets, false)[0]?.object.userData.item.work ?? null;
+    },
+    // The nearby frame closest to the middle of the screen (what you face after turning toward a wall), or null.
+    facing() {
+      let best = null, bestX = 0.7;
+      for (const f of frames) {
+        if (camera.position.distanceTo(f.lookAt) > 6.5) continue;
+        seen.copy(f.lookAt).project(camera);
+        if (seen.z > 1 || Math.abs(seen.y) > 0.9 || Math.abs(seen.x) >= bestX) continue;
+        bestX = Math.abs(seen.x);
+        best = f;
+      }
+      return best?.work ?? null;
     },
     focus(slug) { focused = frames.find((f) => f.work.slug === slug) ?? null; },
     progressOf(slug) { return frames.find((f) => f.work.slug === slug)?.progress ?? 0; },

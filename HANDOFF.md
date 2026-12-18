@@ -16,23 +16,24 @@ Done, checked in the browser (1920×1080, 1024×768, 516 wide, 375×812), `npm t
 - **Projects `/gallery`:** `components/gallery/GalleryView.js`. The Grid / Museum switch sits in the title row (right of "Projects"; full width under it below 700px): one framed control with icons and a cream marker that slides to the chosen view (`?view=museum`, remembered in localStorage). Type filters (All / Systems / Web / Workshop / Odoo apps, `?hall=`) sit under the title, grid view only. Omar disliked the old placement (a second row of buttons under the filters).
 - **Sky layer:** `components/showcase/WorkGrid.js` (real links) + `SkyLayer.js` + `sky-scene.js`: covers drawn as planes over their cards, bend with scroll speed, gold edge on hover, planes glide when filtering, click grows the plane then opens the page. Hover effect is **tilt** (Omar's pick): the card leans toward the pointer, the cover zooms a touch with a soft glare, the edge lights gold. The lens and swirl candidates and the `?fx=` switch were deleted. Loop sleeps when idle; falls back to the plain grid without WebGL, with reduced motion or on slow devices. three.js is not in first-load JS (checked in the build output).
 - **Back to top:** `components/site/ToTop.js` (mounted in `app/layout.js`, styles `.to-top` in `app/globals.css`): floating square bottom-right, shows after the first screen, a gold ring fills with scroll progress, click scrolls up through Lenis. Hidden inside the museum (`html:has([data-museum])`) so it never covers the control bar.
-- **Museum:** `components/museum/Museum.js` + `museum-scene.js` (loaded only when chosen). Control bar added after Omar found walking hard: hall track (click to jump), previous / next, current project with Open, left/right arrow keys, hint at the top. An "Exit museum" button (top left) and Escape return to the grid (clears `?view`, stores `grid`, scrolls to the top). Reflective floor on desktop only. Back from a work page restores the spot.
+- **Museum:** `components/museum/Museum.js` + `museum-scene.js` + `TouchPad.js` (loaded only when chosen). Top corners: × exits to the grid, the other icon (or F) toggles full screen (stage covers the page, page scroll held via `holdScroll` in `SmoothScroll.js`, browser full screen where the API exists, not on iPhone; leaving restores the scroll spot). Desktop: control bar with hall track, previous / next, Open, arrow keys. Touch (`pointer: coarse`): game-pad controller instead of the bar (stick walks and turns the head via `scene.setTurn`, gold Open, Next hall) and a small info line between the icons. Reflective floor on desktop only. Back from a work page restores the spot. Spec addendum: section 10 of the design doc.
 - **Work page:** frame removed, cover large, facts box, previous/next.
 - **Content:** new Etatwir screenshots from the live site (cover + view-1..3, taken 2026-12-18 at 1440×900, instructors section skipped because it shows people). New CV at `public/cv.pdf` (from Omar's "Odoo Developer CV"), `cvUrl` is `/cv.pdf`; top bar opens it in a new tab, footer and ⌘K download it. Experience line renamed to "Odoo Frontend Technical Consultant Onboarding (FTCO)", as on the CV (`content/portfolio.json`).
 
-Committed on branch `claude/night-sky-showcase` and pushed to `origin` (no pull request yet). `.claude/launch.json` (local preview config) is left untracked on purpose.
+PR #5 (night sky showcase) is merged into `main`. The museum full screen and touch controller are on branch `claude/museum-controller`, open as PR #6 into `main`: https://github.com/0omarahmed73/omar_saeed_portfolio/pull/6. `.claude/launch.json` (local preview config) is left untracked on purpose.
 
 ## Next steps
 
-1. Omar reviews the new switch placement and tries the museum controls; adjust if still hard to use.
+1. Omar tries the museum controller and full screen on a real phone (Android and iPhone); tune stick speed (`WALK_SPEED` in `Museum.js`) and turn angle (`turn * 0.95` in `museum-scene.js`) if needed.
 2. Final unslop read of all visible copy; check `/gallery?view=museum` at 375×812 once more.
-3. Open a pull request from `claude/night-sky-showcase` into `main` when Omar wants to merge.
+3. Omar reviews and merges PR #6 into `main`.
 
 ## Decisions and gotchas
 
 - Planes are locked to their DOM cards (1 world unit = 1 CSS px, `lib/sky-math.mjs`) so click areas and focus outlines match; no pointer-driven camera sway, no column parallax (Omar asked for aligned rows).
 - The sky canvas is `position: fixed; z-index: -1` on `body`; sections with backgrounds cover it on purpose. `html.has-sky` hides the CSS star dots while it runs.
 - Links into work pages use `data-transition="none"` and call `leaveTo` themselves; the CV links use `target`/`download` so `RouteTransition` does not try to route to a PDF.
+- Museum full screen: `release()` in `Museum.js` touches no React state so unmount can call it (always hand scroll back with `holdScroll(false)`). React nulls refs before effect cleanup, so the frame loop and the ResizeObserver callback guard against missing elements. Touch drags are ignored by the mouse-look (`pointerType`), and the pad stops pointermove from reaching the stage.
 - `InlineScript` must stay a client component (renders `text/plain` on the client to avoid React's script warning).
 - The browser pane throttles rAF when hidden; show the pane before judging animation.
 - Throwaway prototypes of the three directions: `prototypes/directions/index.html` (not committed). Serve the repo root: `python3 -m http.server 3200`, open `/prototypes/directions/#B`.
@@ -51,4 +52,4 @@ Etatwir screenshots were taken with the cached Playwright Chromium (`~/.cache/ms
 
 ## Last updated
 
-2026-12-18: committed and pushed the work on `claude/night-sky-showcase` (tilt hover, switch in the title row, FTCO line, back-to-top button).
+2026-12-18: PR #5 merged; museum full screen, icon exit and touch controller open as PR #6.
