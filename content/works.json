@@ -17,7 +17,9 @@
     "description": "Contributed to a full internal operations system covering maintenance and hospitality, including Figma-based kitchen and kiosk interfaces, a POS-style Odoo app, mobile APIs and real-time Firebase notifications.",
     "links": {},
     "frame": "large",
-    "images": []
+    "images": [
+      "/works/moc/cover.webp"
+    ]
   },
   {
     "slug": "plementus",
@@ -36,7 +38,9 @@
     "description": "Developed the company website from scratch and built an internal team dashboard with task stages, performance charts, role-based views and live frontend/backend integration.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/plementus/cover.webp"
+    ]
   },
   {
     "slug": "nob",
@@ -55,7 +59,9 @@
     "description": "Created a complete employee dashboard to bring employee information and workflows into a focused, usable interface.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/nob/cover.webp"
+    ]
   },
   {
     "slug": "joviality",
@@ -75,7 +81,9 @@
     "description": "Built the Face ID attendance module for an Odoo deployment, using on-device face recognition (face-api.js) to bring automated identity checks into an operational attendance workflow.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/joviality/cover.webp"
+    ]
   },
   {
     "slug": "egyptwood",
@@ -117,7 +125,9 @@
     "description": "Created a real-estate masterplan experience and developed phone-notes widgets to support property workflows and everyday team interactions.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/marseilia/cover.webp"
+    ]
   },
   {
     "slug": "mrc",
@@ -136,7 +146,9 @@
     "description": "Upgraded the login portal to Odoo 18, adapting the authentication experience to the newer Odoo version.",
     "links": {},
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/mrc/cover.webp"
+    ]
   },
   {
     "slug": "etatwir",
@@ -256,6 +268,58 @@
     ]
   },
   {
+    "slug": "arwa-art",
+    "hall": "web",
+    "title": "Arwa Art",
+    "titleAr": "أروى",
+    "year": null,
+    "client": "Portrait artist Arwa Ahmed Saeed",
+    "medium": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GSAP",
+      "Arabic / English"
+    ],
+    "role": "",
+    "summary": "A bilingual portfolio site for a coloured-pencil portrait artist, with a filterable gallery of 29 drawings.",
+    "description": "A portfolio website for Arwa Ahmed Saeed, a portrait artist who works in coloured pencil, graphite and oil. It shows 29 drawings from 2021 to 2025 in a filterable gallery with a lightbox, a then-and-now timeline of her progress, and contact cards. The site works in English and Arabic and remembers the chosen language.",
+    "links": {
+      "live": "https://arwa-art.vercel.app/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/arwa-art/cover.webp",
+      "/works/arwa-art/view-1.webp"
+    ]
+  },
+  {
+    "slug": "etatwir-app",
+    "hall": "web",
+    "title": "eTatwir App Redesign",
+    "titleAr": "تحديث تطبيق إي-تطوير",
+    "year": 2026,
+    "client": "eTatwir e-learning app",
+    "medium": [
+      "Mobile app",
+      "UI design",
+      "Branding",
+      "Arabic RTL"
+    ],
+    "role": "Took part in the full identity refresh",
+    "summary": "A full identity refresh of the eTatwir training app on Google Play: new icon and splash, clearer navigation, Arabic-first course cards, search, subscriptions and trainer pages.",
+    "description": "A full refresh of the look and identity of the eTatwir mobile app, the Google Play companion to the eTatwir e-learning platform. The app got a new icon built from the logo symbol on the brand colour, a notification icon, and a splash screen that matches the website in Arabic and English. Cairo became the typeface across the app, the bottom bar shows a label under every icon, and categories use calm colours. On the home page each section is framed, the cart sits next to notifications, and course and package names appear in Arabic on two lines with durations in proper Arabic. A new search page lists every course with category and price filters, subscriptions show all their features with instant switching between plans, trainers get readable bios and their own cards, and learner reviews play as video. Forms, empty states, support and about pages were unified too.",
+    "links": {
+      "play": "https://play.google.com/store/apps/details?id=com.etatwir.etatwir"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/etatwir-app/cover.webp",
+      "/works/etatwir-app/screens-1.webp",
+      "/works/etatwir-app/screens-2.webp"
+    ]
+  },
+  {
     "slug": "taif",
     "hall": "workshop",
     "title": "TAIF",
@@ -278,7 +342,9 @@
     },
     "frame": "large",
     "images": [
-      "/works/taif/cover.webp"
+      "/works/taif/cover.webp",
+      "/works/taif/showcase.webp",
+      "/works/taif/features.webp"
     ]
   },
   {
@@ -327,7 +393,8 @@
     },
     "frame": "normal",
     "images": [
-      "/works/rafiq/cover.webp"
+      "/works/rafiq/cover.webp",
+      "/works/rafiq/screens.webp"
     ]
   },
   {
@@ -353,7 +420,8 @@
     },
     "frame": "normal",
     "images": [
-      "/works/millennium-snake/cover.webp"
+      "/works/millennium-snake/cover.webp",
+      "/works/millennium-snake/how-to-play.webp"
     ]
   },
   {
@@ -380,18 +448,233 @@
     ]
   },
   {
+    "slug": "mushaf-al-hafiz",
+    "hall": "workshop",
+    "title": "Mushaf al-Hafiz",
+    "titleAr": "مصحف الحافظ",
+    "year": null,
+    "client": "Android app",
+    "medium": [
+      "Flutter",
+      "Dart",
+      "Arabic RTL",
+      "Offline"
+    ],
+    "role": "",
+    "summary": "A free, offline Quran reader for Android that shows the Madinah Mushaf exactly as printed, with a daily wird, bookmarks and a spelling-tolerant search.",
+    "description": "A free, non-commercial Quran reader for Android: the Madinah Mushaf, 604 pages of 15 lines each, laid out as in print. It opens straight on the page where you stopped and adds a daily wird tracker, bookmarks, Tafsir al-Sa'di, and a search that finds ayat typed without hamzas. Works fully offline, with no ads and no tracking.",
+    "links": {
+      "play": "https://play.google.com/store/apps/details?id=app.hafiz.mushaf",
+      "source": "https://github.com/0omarahmed73/mushaf-al-hafiz",
+      "apk": "https://github.com/0omarahmed73/mushaf-al-hafiz/releases/latest"
+    },
+    "frame": "large",
+    "images": [
+      "/works/mushaf-al-hafiz/cover.webp",
+      "/works/mushaf-al-hafiz/screens.webp"
+    ]
+  },
+  {
+    "slug": "music-writer",
+    "hall": "workshop",
+    "title": "Music Writer",
+    "titleAr": "",
+    "year": null,
+    "client": "Desktop app for Linux",
+    "medium": [
+      "Electron",
+      "React",
+      "TypeScript",
+      "CodeMirror"
+    ],
+    "role": "",
+    "summary": "A local desktop studio for writing poems and songs, with offline rhyme and syllable tools and an optional AI companion.",
+    "description": "A local desktop studio for writing poems and songs. Pieces are saved as plain Markdown files with autosave and version snapshots. Offline word tools find perfect and slant rhymes, homophones and syllable counts, and an optional AI companion (through Claude Code, Codex or OpenCode) turns a brief into an outline or a first draft. Ships as a Debian package for Linux.",
+    "links": {
+      "source": "https://github.com/0omarahmed73/music-writer"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/music-writer/cover.webp"
+    ]
+  },
+  {
+    "slug": "color-theory",
+    "hall": "workshop",
+    "title": "Colour Theory, Simply",
+    "titleAr": "نظرية الألوان ببساطة",
+    "year": null,
+    "client": "Interactive explainer",
+    "medium": [
+      "HTML",
+      "GSAP",
+      "ScrollTrigger",
+      "Lenis"
+    ],
+    "role": "",
+    "summary": "An interactive, scroll-driven page that explains colour theory in Egyptian Arabic to someone who knows nothing about it.",
+    "description": "An interactive, scroll-driven page that explains colour theory in Egyptian Arabic to someone who knows nothing about it: hue, saturation and lightness, mixing paint versus light, the colour wheel and its harmonies, warm and cool, contrast, and the psychology of colour. A single HTML page built with GSAP, ScrollTrigger and Lenis.",
+    "links": {
+      "live": "https://color-theory-delta.vercel.app",
+      "source": "https://github.com/0omarahmed73/color-theory-ar"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/color-theory/cover.webp",
+      "/works/color-theory/view-1.webp"
+    ]
+  },
+  {
+    "slug": "surat-al-kahf",
+    "hall": "workshop",
+    "title": "Surat al-Kahf: Four Stories, Four Trials",
+    "titleAr": "سورة الكهف · أربع قصص، أربع فتن",
+    "year": null,
+    "client": "Interactive story site",
+    "medium": [
+      "HTML",
+      "GSAP",
+      "ScrollTrigger",
+      "Arabic RTL"
+    ],
+    "role": "Design and build",
+    "summary": "An interactive site that shows how Surat al-Kahf is built on a narrative pattern of four stories and the four trials they teach about.",
+    "description": "An interactive site that shows how Surat al-Kahf is built on a narrative pattern, which makes it easier to memorise, and walks through its four stories and the four trials they teach about. Idea and content by Shams Ahmed; design and build by me. In Arabic, with an English version.",
+    "links": {
+      "live": "https://surat-al-kahf-zeta.vercel.app",
+      "source": "https://github.com/0omarahmed73/surat-al-kahf"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/surat-al-kahf/cover.webp",
+      "/works/surat-al-kahf/view-1.webp",
+      "/works/surat-al-kahf/view-2.webp"
+    ]
+  },
+  {
+    "slug": "mishmish-lanterns",
+    "hall": "workshop",
+    "title": "Mishmish's Lanterns",
+    "titleAr": "فوانيس مشمش",
+    "year": null,
+    "client": "Browser game",
+    "medium": [
+      "WebGL",
+      "JavaScript",
+      "PWA",
+      "Arabic / English"
+    ],
+    "role": "",
+    "summary": "A bilingual browser game where Mishmish the cat runs across city rooftops, with a dhikr counter that fills as you play.",
+    "description": "A bilingual (Arabic and English) browser game where Mishmish the cat runs across city rooftops collecting coins, while a dhikr counter fills as you play. Installable as a PWA, with a full-screen landscape mode on phones and saved progress.",
+    "links": {
+      "live": "https://mishmish-lanterns.vercel.app/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/mishmish-lanterns/cover.webp",
+      "/works/mishmish-lanterns/view-1.webp"
+    ]
+  },
+  {
+    "slug": "detective-game",
+    "hall": "workshop",
+    "title": "The Detective",
+    "titleAr": "المحقق",
+    "year": null,
+    "client": "Browser game",
+    "medium": [
+      "TypeScript",
+      "Vite",
+      "ink",
+      "PWA",
+      "Arabic RTL"
+    ],
+    "role": "",
+    "summary": "A comic-style Arabic detective game where you read clues, question neighbours and decide who did it. Two cases so far, more on the way.",
+    "description": "A comic-style detective game in Egyptian Arabic, told in illustrated pages with branching choices written in ink. Case one, «الوش المسروق», is a painting stolen before dawn from an old downtown building whose residents are not all human. Case two, «الأمانة», follows a pocket watch from a shop where everything sold comes back to the shelf at night. Your choices in one case carry into the next. It installs as a PWA, and more cases are coming.",
+    "links": {
+      "live": "https://detective-game-vert.vercel.app/"
+    },
+    "frame": "large",
+    "images": [
+      "/works/detective-game/cover.webp",
+      "/works/detective-game/view-1.webp",
+      "/works/detective-game/view-2.webp"
+    ]
+  },
+  {
+    "slug": "egg-tale",
+    "hall": "workshop",
+    "title": "An Egg's Tale",
+    "titleAr": "حكاية بيضة",
+    "year": null,
+    "client": "Interactive children's book",
+    "medium": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Audio",
+      "Arabic RTL"
+    ],
+    "role": "Design and build",
+    "summary": "An interactive Arabic version of a children's picture book about animals that hatch from eggs, with read-aloud audio and a quiz.",
+    "description": "An interactive Arabic version of the picture book «أبناء البيضة» (by Patricia Gray, translated by Shafiq Mahdi, illustrated by Musaddaq Al-Habib). The child hatches an egg to start, then travels through ten coloured eggs: guess whose egg it is, watch it crack, and read the animal's story from the original pages with read-aloud audio. It ends with a comparison and a ten-question quiz.",
+    "links": {
+      "live": "https://egg-children.vercel.app/"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/egg-tale/cover.webp",
+      "/works/egg-tale/view-1.webp"
+    ]
+  },
+  {
+    "slug": "badr-film",
+    "hall": "workshop",
+    "title": "Badr: An Interactive Film",
+    "titleAr": "غزوة بدر",
+    "year": 2026,
+    "client": "Interactive short film",
+    "medium": [
+      "Three.js",
+      "JavaScript",
+      "Web Audio",
+      "Arabic RTL"
+    ],
+    "role": "",
+    "summary": "A short interactive film, about six minutes long, on the Battle of Badr: from the caravan to the Day of the Criterion, with Arabic voice-over and sound effects.",
+    "description": "A short interactive film in the browser, about six minutes long, that tells the story of the Battle of Badr in Ramadan of the second year of the Hijra: some three hundred men who set out after a caravan and found an army three times their size. Animated maps and a 3D desert built with Three.js carry the story, with Arabic voice-over, narration captions and sound effects. The film moves on with the narration; it can be paused, skipped forward or stepped back. The armies are drawn as abstract symbols and no people are depicted. A narrated children's version can also be downloaded as a video.",
+    "links": {
+      "live": "https://badr-film.vercel.app",
+      "source": "https://github.com/0omarahmed73/badr-film"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/badr-film/cover.webp",
+      "/works/badr-film/view-1.webp",
+      "/works/badr-film/view-2.webp",
+      "/works/badr-film/view-3.webp"
+    ]
+  },
+  {
     "slug": "mashhad",
     "hall": "workshop",
     "title": "Mashhad",
     "titleAr": "",
     "year": null,
-    "client": "",
+    "client": "Films and series app",
     "medium": [
-      "TypeScript"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Kotlin",
+      "Jetpack Compose",
+      "Arabic RTL"
     ],
     "role": "",
-    "summary": "",
-    "description": "",
+    "summary": "An Arabic-first app for browsing films and series, built both as a responsive web app and a native Android app.",
+    "description": "An Arabic-first app for browsing films and series, built from scratch as a responsive web app (React, TypeScript, Vite) and a native Android app (Kotlin, Jetpack Compose). It has a home feed, an explore page with search and type and genre filters, title pages with seasons and episodes, My List, a profile and a player screen, all right-to-left in a dark navy and mint theme. Titles and where-to-watch links come from TMDB. A design-led MVP: playback and downloads are simulated.",
     "links": {
       "source": "https://github.com/0omarahmed73/Mashhad"
     },
@@ -399,6 +682,86 @@
     "images": [
       "/works/mashhad/cover.webp",
       "/works/mashhad/splash.webp"
+    ]
+  },
+  {
+    "slug": "website-lean",
+    "hall": "odoo",
+    "title": "Fast Website Navigation",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "JavaScript",
+      "SCSS"
+    ],
+    "role": "",
+    "summary": "Makes an Odoo website feel like an app: pages change instantly without full reloads, and every URL stays a server-rendered page for SEO.",
+    "description": "A paid Odoo 19 module (website_lean) that makes the Odoo website feel like a single-page app without giving up SEO. Internal links load the next page in the background and swap only the content, so CSS and JavaScript are never downloaded or run again. Links are prefetched on hover, a loading bar in the theme colour shows progress, scroll position is restored on Back, and right-to-left is supported. Search engines still get full server-rendered pages, and SEO tags and analytics update on every page change. It also serves Odoo's CSS/JS bundles gzip-compressed: on an Odoo 19 demo shop a first visit dropped from 3.4 MB to 0.65 MB. eCommerce, blog, events, forms, portal and eLearning keep working.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/website_lean"
+    },
+    "frame": "large",
+    "images": [
+      "/works/website-lean/cover.webp",
+      "/works/website-lean/screenshot-settings.webp"
+    ]
+  },
+  {
+    "slug": "website-splash-screen",
+    "hall": "odoo",
+    "title": "Website Splash Screen",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "OWL",
+      "SCSS"
+    ],
+    "role": "",
+    "summary": "A branded splash screen for the Odoo website homepage that takes the site's own logo and theme colours, with 18 styles and a builder.",
+    "description": "A free Odoo 19 module that shows a branded splash screen when visitors open the website homepage. Nothing to upload: it uses the logo set on the website and the primary and secondary colours of its theme, so changing the theme changes the splash. It comes with 18 ready-made styles (10 general, 8 made for an industry such as furniture, restaurant, e-learning or real estate) and a builder to compose your own from a background, a logo animation, a loader and an exit. You choose whether it shows once per session or on every load, how it leaves and how long it stays, with a live preview in the website settings. Text can be translated per language and the layout supports right-to-left.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/website_splash_screen"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/website-splash-screen/cover.webp",
+      "/works/website-splash-screen/custom.webp",
+      "/works/website-splash-screen/rtl.webp",
+      "/works/website-splash-screen/mobile.webp"
+    ]
+  },
+  {
+    "slug": "pos-smart-upsell",
+    "hall": "odoo",
+    "title": "POS Smart Upsell",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "OWL",
+      "Point of Sale"
+    ],
+    "role": "",
+    "summary": "Suggests products frequently bought together right at the till, learned from the shop's own Point of Sale orders, with a report on the revenue they bring.",
+    "description": "An Odoo 19 Point of Sale module for Community and Enterprise. It reads the shop's paid POS orders, finds products that are often bought together (at least 5 orders and more often than chance, over the last 90 days by default) and shows the best matches to the cashier while the order is being built. One tap adds a suggestion. Managers can pin a product to always be suggested with another product or a whole category, or block a suggestion, per point of sale, so a new shop with no history can start with rules. Refunds, tips, discounts and combo components are ignored. An Upsell Performance report shows the revenue and acceptance rate of the suggestions.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/pos_smart_upsell"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/pos-smart-upsell/cover.webp",
+      "/works/pos-smart-upsell/strip.webp",
+      "/works/pos-smart-upsell/prompt.webp",
+      "/works/pos-smart-upsell/rules.webp",
+      "/works/pos-smart-upsell/report.webp"
     ]
   }
 ]

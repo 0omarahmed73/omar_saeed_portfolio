@@ -5,7 +5,7 @@ import { getCardGroups, workCount } from '@/lib/works.mjs';
 
 export const metadata = {
   title: 'The Collected Works — Omar A. Saeed',
-  description: 'Digital systems, websites and experiments by Omar A. Saeed, hung as a gallery in three halls.',
+  description: 'Digital systems, websites and experiments by Omar A. Saeed, hung as a gallery in four halls.',
 };
 
 export default function GalleryPage() {

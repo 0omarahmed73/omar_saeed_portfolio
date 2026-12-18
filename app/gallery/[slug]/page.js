@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   return { title: `${work.title} — Omar A. Saeed`, description: work.summary || undefined };
 }
 
-const LINKS = [['live', 'Visit live site'], ['source', 'Source code'], ['apk', 'Download APK']];
+const LINKS = [['live', 'Visit live site'], ['store', 'Odoo App Store'], ['play', 'Google Play'], ['source', 'Source code'], ['apk', 'Download APK']];
 
 export default async function WorkPage({ params }) {
   const { slug } = await params;
