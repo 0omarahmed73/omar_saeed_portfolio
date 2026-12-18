@@ -493,6 +493,28 @@
     "images": []
   },
   {
+    "slug": "mishmish-lanterns",
+    "hall": "workshop",
+    "title": "Mishmish's Lanterns",
+    "titleAr": "فوانيس مشمش",
+    "year": null,
+    "client": "Browser game",
+    "medium": [
+      "WebGL",
+      "JavaScript",
+      "PWA",
+      "Arabic / English"
+    ],
+    "role": "",
+    "summary": "A bilingual browser game where Mishmish the cat runs across city rooftops, with a dhikr counter that fills as you play.",
+    "description": "A bilingual (Arabic and English) browser game where Mishmish the cat runs across city rooftops collecting coins, while a dhikr counter fills as you play. Installable as a PWA, with a full-screen landscape mode on phones and saved progress.",
+    "links": {
+      "live": "https://mishmish-lanterns.vercel.app/"
+    },
+    "frame": "normal",
+    "images": []
+  },
+  {
     "slug": "mashhad",
     "hall": "workshop",
     "title": "Mashhad",

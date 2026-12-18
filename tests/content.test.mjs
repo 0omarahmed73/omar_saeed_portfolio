@@ -9,8 +9,8 @@ test('content passes validation and every image exists', () => {
   assert.deepEqual(validateWorks(works, halls, (p) => existsSync('public' + p)), []);
 });
 
-test('there are 23 works split 8 / 5 / 10 across the halls', () => {
-  assert.equal(works.length, 23);
+test('there are 24 works split 8 / 5 / 11 across the halls', () => {
+  assert.equal(works.length, 24);
   const count = (id) => works.filter((w) => w.hall === id).length;
-  assert.deepEqual([count('systems'), count('web'), count('workshop')], [8, 5, 10]);
+  assert.deepEqual([count('systems'), count('web'), count('workshop')], [8, 5, 11]);
 });
