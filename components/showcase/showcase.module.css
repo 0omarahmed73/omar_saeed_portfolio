@@ -1,0 +1,20 @@
+/* The project grid: three columns from 1100px, two from 700px, one below, rows aligned. */
+.grid { --gap: clamp(20px, 3vw, 40px); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: calc(var(--gap) * 1.3) var(--gap); }
+.grid > li[hidden] { display: none; }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--starlight); }
+.card:hover, .card:focus-visible { color: var(--starlight); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .media { outline: 2px solid var(--moon); outline-offset: 5px; }
+.media { position: relative; display: block; aspect-ratio: 1.6; margin-bottom: 12px; border-radius: 10px; overflow: hidden; background: var(--cobalt); box-shadow: 0 18px 40px rgba(3, 9, 23, .45); }
+.media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+.card:hover .media img, .card:focus-visible .media img { transform: scale(1.03); }
+/* Once the sky layer draws this cover, the image stays for layout and the canvas shows it instead. */
+.card[data-gl="ready"] .media { background: transparent; }
+.card[data-gl="ready"] .media img { opacity: 0; }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-weight: 600; }
+.title { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+.medium { font-size: 13px; line-height: 1.5; color: var(--sky); font-weight: 300; }
+

@@ -14,3 +14,8 @@ test('there are 31 works split 7 / 7 / 14 / 3 across the halls', () => {
   const count = (id) => works.filter((w) => w.hall === id).length;
   assert.deepEqual([count('systems'), count('web'), count('workshop'), count('odoo')], [7, 7, 14, 3]);
 });
+
+test('the six home works are featured, in this order', async () => {
+  const { featuredOf } = await import('../lib/works-core.mjs');
+  assert.deepEqual(featuredOf(works).map((w) => w.slug), ['moc', 'etatwir', 'taif', 'washij', 'mushaf-al-hafiz', 'website-lean']);
+});

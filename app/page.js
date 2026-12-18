@@ -1,5 +1,5 @@
-import StoryHero from '@/components/home/StoryHero';
-import CodeLine from '@/components/home/CodeLine';
+import Hero from '@/components/home/Hero';
+import FeaturedWork from '@/components/home/FeaturedWork';
 import About from '@/components/home/About';
 import SiteFooter from '@/components/site/SiteFooter';
 
@@ -7,10 +7,9 @@ export default function Home() {
   return (
     <>
       <main id="main">
-        <StoryHero />
-        <CodeLine>
-          <About />
-        </CodeLine>
+        <Hero />
+        <FeaturedWork />
+        <About />
       </main>
       <SiteFooter />
     </>
