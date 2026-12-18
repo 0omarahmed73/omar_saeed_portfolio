@@ -98,3 +98,12 @@ Keeps its content and routes. Simplified: back link, title (+ Arabic title), the
 ## 9. Left to the builder
 
 File and component names, shader details and constants, exact easing durations, how the WebGL layer measures card rects (ResizeObserver plus scroll), test coverage for pure helpers (filtering, featured selection, view preference parsing), and whether the home and gallery share one canvas component with props.
+
+## 10. Addendum: museum full screen and touch controller (approved by Omar, 2026-12-18)
+
+Why: on phones the previous / next arrows only jumped frame to frame, and the museum wanted to fill the screen.
+
+- **Full screen** (top-right icon, or F; Escape or the same icon leaves): the stage covers the page and the top bar; the browser goes full screen where the Fullscreen API exists (not on iPhone, where only the page is covered). Page scroll is held; the wheel, arrow keys, swipes and the stick walk the hall instead. Leaving puts the page scroll back at the same spot.
+- **Exit** is an icon too (top-left, ×), same look as the full-screen icon.
+- **Touch controller** (shown on `pointer: coarse`, in place of the control bar), laid out like a game pad and drawn in the site's colours: a glass stick with a gold knob on the left (up and down walk at a speed set by the push, left and right turn the head up to ~54° toward a wall, letting go recentres), and on the right a gold Open button with a smaller Next hall button. A small line between the top icons names the hall and the frame you face, with the walk progress.
+- Desktop keeps the control bar; only the two icons are new.

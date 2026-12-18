@@ -7,11 +7,40 @@
 .tip span { display: block; margin-top: 2px; font-size: 12px; color: var(--sky); }
 .status, .hint { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; padding: 10px 16px; background: rgba(7, 20, 43, .85); border: 1px solid var(--line); font-size: 13px; color: var(--starlight); text-align: center; }
 .status { top: 45%; color: var(--sky); }
-.hint { top: 20px; width: max-content; max-width: calc(100% - 32px); transition: opacity .5s; }
+.hint { top: 14px; width: max-content; max-width: calc(100% - 136px); transition: opacity .5s; }
 .hint.gone { opacity: 0; }
-.exit { position: absolute; top: 16px; left: 16px; z-index: 2; min-height: 44px; padding: 0 18px; background: rgba(7, 20, 43, .9); border: 1px solid var(--line); color: var(--starlight); font-size: 13px; cursor: pointer; backdrop-filter: blur(8px); transition: border-color .2s, color .2s; }
-.exit:hover { border-color: var(--moon); color: var(--moon); }
-@media (max-width: 640px) { .hint { top: 72px; } }
+
+/* Full screen: the stage leaves the page flow and covers everything, top bar included. */
+.stage.full { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; touch-action: none; }
+
+/* Icon buttons in the top corners: leave the museum (left), fill the screen (right). */
+.icon { position: absolute; top: 12px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: rgba(7, 20, 43, .85); border: 1px solid var(--line); color: var(--starlight); cursor: pointer; backdrop-filter: blur(8px); transition: border-color .2s, color .2s; }
+.icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon:hover { border-color: var(--moon); color: var(--moon); }
+.exit { left: 12px; }
+.fullBtn { right: 12px; }
+
+/* Touch: the frame you face sits between the two icons; the hint moves above the controller. */
+.hud { position: absolute; top: 12px; left: 68px; right: 68px; z-index: 2; display: grid; justify-items: center; padding: 5px 12px 8px; background: rgba(7, 20, 43, .8); border: 1px solid rgba(46, 92, 153, .7); backdrop-filter: blur(8px); text-align: center; pointer-events: none; }
+.hudHall { font-size: 11px; color: var(--star); }
+.hudTitle { max-width: 100%; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.touch .hint { top: auto; bottom: calc(166px + env(safe-area-inset-bottom)); max-width: calc(100% - 32px); }
+
+/* The controller: a glass stick with a gold knob on the left, Open and Next hall on the right. */
+.pad { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 18px calc(22px + env(safe-area-inset-bottom)); pointer-events: none; }
+.pad > * { pointer-events: auto; }
+.stick { position: relative; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(16, 43, 85, .45) 0 52%, rgba(7, 20, 43, .7) 72%); border: 1px solid rgba(185, 201, 228, .28); box-shadow: inset 0 0 0 12px rgba(185, 201, 228, .035), 0 14px 32px rgba(3, 9, 23, .45); backdrop-filter: blur(6px); touch-action: none; opacity: .8; transition: opacity .25s, border-color .25s; }
+.stick[data-active] { opacity: 1; border-color: rgba(242, 201, 76, .45); }
+.stick svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sky); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FBE9A8, var(--star) 55%, #C99A2E); box-shadow: 0 0 0 5px rgba(242, 201, 76, .14), 0 8px 20px rgba(3, 9, 23, .5), 0 0 22px rgba(242, 201, 76, .25); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.stick[data-active] .knob { transition: none; }
+.actions { position: relative; width: 136px; height: 124px; }
+.openBtn, .hallBtn { position: absolute; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation; transition: transform .15s, background .2s; }
+.openBtn { right: 0; bottom: 0; width: 78px; height: 78px; border: 0; background: radial-gradient(circle at 35% 30%, var(--moon), var(--star) 70%); color: var(--night-deep); font-size: 14px; font-weight: 600; box-shadow: 0 0 0 5px rgba(242, 201, 76, .14), 0 12px 28px rgba(3, 9, 23, .5); }
+.hallBtn { left: 0; top: 4px; width: 52px; height: 52px; border: 1px solid rgba(185, 201, 228, .28); background: rgba(7, 20, 43, .72); color: var(--starlight); backdrop-filter: blur(6px); }
+.hallBtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.openBtn:active, .hallBtn:active { transform: scale(.93); }
+@media (prefers-reduced-motion: reduce) { .knob, .openBtn, .hallBtn { transition: none; } }
 
 /* Control bar: halls as a track you can click, then previous, the frame you stand at, open, next. */
 .controls { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(760px, calc(100% - 24px)); display: grid; gap: 10px; padding: 10px; background: rgba(7, 20, 43, .92); border: 1px solid var(--line); backdrop-filter: blur(8px); cursor: default; }

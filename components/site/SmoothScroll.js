@@ -12,6 +12,18 @@ export function scrollToTarget(target, opts = {}) {
   else target?.scrollIntoView?.();
 }
 
+// Jump straight to a pixel offset, even while scrolling is held (the museum stick drives the page itself, frame by frame).
+export function scrollInstant(y) {
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo(0, y);
+}
+
+// Freeze page scrolling while something else owns the screen (the full-screen museum).
+export function holdScroll(on) {
+  if (lenis) { if (on) lenis.stop(); else lenis.start(); }
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+}
+
 export default function SmoothScroll({ children }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
