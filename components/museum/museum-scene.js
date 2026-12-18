@@ -1,11 +1,12 @@
 // The museum: a corridor with every project framed on its walls. Scroll walks it, the pointer looks around,
-// and the touch stick turns the head toward a wall (setTurn).
+// and the touch stick turns the view toward a wall (setYaw), where it stays until turned back.
 // Pure three.js, driven by Museum.js; it never touches the page layout.
 
 const STEP = 1.7;   // distance between frames along the corridor
 const HALF = 2.95;  // half the corridor width
 const H = 4.2;      // wall height
 const START = 4;    // camera z at progress 0
+const MAX_YAW = 1.4; // the stick turns the view at most this far (~80°), about square to a wall; keep in step with Museum.js
 
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 
@@ -141,7 +142,7 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     }
   }
 
-  let progress = 0, px = 0, py = 0, turn = 0, focused = null, dirty = true;
+  let progress = 0, px = 0, py = 0, yaw = 0, focused = null, dirty = true;
   const camPos = new THREE.Vector3(0, 1.6, START), look = new THREE.Vector3(0, 1.6, START - 5);
   const goalPos = new THREE.Vector3(), goalLook = new THREE.Vector3();
   const raycaster = new THREE.Raycaster();
@@ -155,8 +156,8 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     } else {
       const z = START - progress * walk;
       goalPos.set(px * 0.5, 1.6, z);
-      // Look 5 units ahead, swung by the pointer and turned up to ~54° toward a wall by the stick.
-      const yaw = turn * 0.95, dx = px * 1.7, dz = -5;
+      // Look 5 units ahead, swung by the pointer and turned by the stick (yaw, radians, + is right).
+      const dx = px * 1.7, dz = -5;
       goalLook.set(goalPos.x + dx * Math.cos(yaw) - dz * Math.sin(yaw), 1.6 - py * 0.5, z + dx * Math.sin(yaw) + dz * Math.cos(yaw));
     }
     const k = focused ? 4 : 6;
@@ -179,7 +180,7 @@ export function createMuseumScene({ THREE, Reflector, canvas, works, halls, refl
     walkLength: walk,
     setProgress(p) { progress = Math.min(1, Math.max(0, p)); },
     setPointer(x, y) { px = x; py = y; },
-    setTurn(t) { turn = Math.max(-1, Math.min(1, t)); },
+    setYaw(a) { yaw = Math.max(-MAX_YAW, Math.min(MAX_YAW, a)); },
     // The frame under a point of the canvas, as a work card, or null.
     pick(nx, ny) {
       ndc.set(nx, ny);

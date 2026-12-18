@@ -5,16 +5,18 @@ import s from './museum.module.css';
 
 const TRAVEL = 34; // px the knob can move away from the centre
 const DEAD = 0.15; // pushes smaller than this do nothing
+const DOUBLE_TAP_MS = 320;
 
 const tick = () => { try { navigator.vibrate?.(8); } catch { /* not supported */ } };
 
 // The touch controller, laid out like a game pad: a stick on the left (up and down walk, left and right turn
-// the head toward a wall, letting go recentres it) and on the right a gold Open button with a smaller
-// Next hall button beside it. onStick(x, y, held) gets -1..1 on both axes; y is negative when pushed up.
-export default function TouchPad({ onStick, onOpen, onNextHall, openLabel }) {
+// the view, which stays turned; a double tap looks down the hall again) and on the right a gold Open button
+// with a smaller Next hall button beside it. onStick(x, y, held) gets -1..1 on both axes; y is negative when pushed up.
+export default function TouchPad({ onStick, onLookAhead, onOpen, onNextHall, openLabel }) {
   const base = useRef(null);
   const knob = useRef(null);
   const finger = useRef(null);
+  const lastTap = useRef(0);
 
   const move = (e) => {
     const r = base.current.getBoundingClientRect();
@@ -30,6 +32,8 @@ export default function TouchPad({ onStick, onOpen, onNextHall, openLabel }) {
   const down = (e) => {
     if (finger.current !== null) return;
     finger.current = e.pointerId;
+    const now = performance.now();
+    if (now - lastTap.current < DOUBLE_TAP_MS) { lastTap.current = 0; tick(); onLookAhead(); } else lastTap.current = now;
     base.current.setPointerCapture(e.pointerId);
     base.current.dataset.active = '';
     move(e);
