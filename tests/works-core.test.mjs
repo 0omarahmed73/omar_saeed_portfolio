@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateWorks, groupByHall, neighbours, plaqueFields, frameImage, catalogueNumber, toCard } from '../lib/works-core.mjs';
+import { validateWorks, groupByHall, neighbours, plaqueFields, frameImage, catalogueNumber, toCard, featuredOf } from '../lib/works-core.mjs';
 
 const halls = [
   { id: 'a', order: 2, num: 'II', name: 'A', nameAr: '' },
@@ -60,9 +60,25 @@ test('catalogueNumber numbers works in file order, two digits, empty for unknown
   assert.equal(catalogueNumber(ws, 'zzz'), '');
 });
 
-test('toCard flattens a work for the corridor and keeps empty fields empty', () => {
-  const w = { slug: 'x', title: 'X', titleAr: '', year: null, client: '', medium: ['A', 'B'], summary: 'S', frame: 'large', images: ['/works/x/cover.webp'], description: 'long' };
-  assert.deepEqual(toCard(w, '03'), { slug: 'x', no: '03', title: 'X', titleAr: '', year: '', client: '', medium: 'A · B', summary: 'S', frame: 'large', image: { src: '/works/x/cover.webp', src800: '/works/x/cover-800.webp' } });
+test('toCard flattens a work for the project grid and keeps empty fields empty', () => {
+  const w = { slug: 'x', hall: 'web', title: 'X', titleAr: '', year: null, client: '', medium: ['A', 'B'], summary: 'S', frame: 'large', images: ['/works/x/cover.webp'], description: 'long' };
+  assert.deepEqual(toCard(w, '03'), { slug: 'x', hall: 'web', featured: false, no: '03', title: 'X', titleAr: '', year: '', client: '', medium: 'A · B', summary: 'S', frame: 'large', image: { src: '/works/x/cover.webp', src800: '/works/x/cover-800.webp' } });
   assert.equal(toCard({ ...w, images: [], year: 2024 }, '01').image, null);
   assert.equal(toCard({ ...w, year: 2024 }, '01').year, '2024');
+});
+
+test('featuredOf keeps file order and only works flagged featured', () => {
+  const ws = [w({ slug: 'p', featured: true }), w({ slug: 'q' }), w({ slug: 'r', featured: true })];
+  assert.deepEqual(featuredOf(ws).map((x) => x.slug), ['p', 'r']);
+});
+
+test('a featured flag that is not a boolean is reported', () => {
+  assert.ok(validateWorks([w({ featured: 'yes' })], halls, () => true).some((e) => e.includes('featured')));
+});
+
+test('toCard carries the hall id and the featured flag', () => {
+  const c = toCard(w({ featured: true }), '01');
+  assert.equal(c.hall, 'a');
+  assert.equal(c.featured, true);
+  assert.equal(toCard(w(), '02').featured, false);
 });

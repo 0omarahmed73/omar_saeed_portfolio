@@ -1,9 +1,10 @@
 {
   "profile": {
     "eyebrow": "Odoo Developer / Frontend Engineer",
-    "sub": "I'm Omar A. Saeed — a frontend-focused Odoo developer at Plementus. I build polished digital experiences that make complex business workflows feel simple."
+    "sub": "I'm Omar A. Saeed, an Odoo developer at Plementus in Cairo. I build custom modules, OWL interfaces, websites and the integrations between them."
   },
-  "cvUrl": "https://drive.google.com/uc?export=download&id=1s18ykN_sY7OMVGj7VNVXabsPGq629ej1",
+  "cvUrl": "/cv.pdf",
+  "cvFileName": "Omar Ahmed Saeed - Odoo Developer CV.pdf",
   "contact": {
     "email": "0omarahmed73@gmail.com",
     "whatsapp": "https://wa.me/201553583288",
@@ -47,13 +48,13 @@
   },
   "timeline": [
     {
-      "when": "Sep 2024 — now",
+      "when": "Sep 2024 – now",
       "title": "Odoo Developer · Plementus",
       "text": "Custom modules, OWL interfaces, websites and backend integrations."
     },
     {
       "when": "2025",
-      "title": "Odoo Functional Certification · FTCO",
+      "title": "Odoo Frontend Technical Consultant Onboarding (FTCO)",
       "text": "Odoo workflows, modules and business customization."
     },
     {

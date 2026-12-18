@@ -2,5 +2,5 @@
   {"id": "systems", "order": 1, "num": "I", "name": "The Hall of Systems", "nameAr": "قاعة الأنظمة", "short": "Systems"},
   {"id": "web", "order": 2, "num": "II", "name": "The Hall of the Web", "nameAr": "قاعة الويب", "short": "Web"},
   {"id": "workshop", "order": 3, "num": "III", "name": "The Workshop", "nameAr": "الورشة", "short": "Workshop"},
-  {"id": "odoo", "order": 4, "num": "IV", "name": "The Hall of Odoo Apps", "nameAr": "قاعة تطبيقات أودو", "short": "Odoo Apps"}
+  {"id": "odoo", "order": 4, "num": "IV", "name": "The Hall of Odoo Apps", "nameAr": "قاعة تطبيقات أودو", "short": "Odoo apps"}
 ]

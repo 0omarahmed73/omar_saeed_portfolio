@@ -49,7 +49,9 @@ export default function CommandPalette({ commands }) {
         <ul>
           {shown.map((c) => (
             <li key={c.href}>
-              <Link href={c.href} onClick={close}><span>{c.label}</span>{c.hint && <small>{c.hint}</small>}</Link>
+              {c.download
+                ? <a href={c.href} download={c.download} onClick={close}><span>{c.label}</span>{c.hint && <small>{c.hint}</small>}</a>
+                : <Link href={c.href} onClick={close}><span>{c.label}</span>{c.hint && <small>{c.hint}</small>}</Link>}
             </li>
           ))}
         </ul>

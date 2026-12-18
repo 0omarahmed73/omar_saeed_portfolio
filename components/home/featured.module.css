@@ -1,0 +1,4 @@
+.section { padding-block: 72px 104px; }
+.heading { margin: 0 0 40px; font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -.05em; line-height: 1.02; }
+.more { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 56px; }
+@media (max-width: 699px) { .section { padding-block: 56px 72px; } .heading { margin-bottom: 28px; } .more { margin-top: 40px; } }

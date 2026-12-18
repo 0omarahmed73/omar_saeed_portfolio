@@ -11,18 +11,17 @@ export default function About() {
     <section id="about" className={`wrap ${s.about}`} aria-labelledby="about-title">
       {about.photo && <img className={s.photo} src={about.photo} alt="Omar A. Saeed" width="320" height="400" />}
       <div className={s.body}>
-        <p className="eyebrow">About</p>
         <h2 id="about-title" className={s.title}>{solid} <i className="outline">{outlined}</i></h2>
         {about.paragraphs.map((t) => <p key={t} className={s.lede}>{t}</p>)}
         <div className={s.grid}>
           <div>
-            <h3 className={s.label}>Craft</h3>
+            <h3 className={s.label}>Skills</h3>
             {Object.entries(skills).map(([group, list]) => (
-              <p key={group} className={s.line}><b>{group}</b> — {list.join(', ')}</p>
+              <p key={group} className={s.line}><b>{group}:</b> {list.join(', ')}</p>
             ))}
           </div>
           <div>
-            <h3 className={s.label}>Path</h3>
+            <h3 className={s.label}>Experience</h3>
             {timeline.map((t) => (
               <p key={t.title} className={s.line}><b>{t.when}</b> · {t.title}</p>
             ))}

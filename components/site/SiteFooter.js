@@ -2,14 +2,14 @@ import Link from 'next/link';
 import portfolio from '@/content/portfolio.json';
 
 export default function SiteFooter() {
-  const { contact, cvUrl } = portfolio;
+  const { contact, cvUrl, cvFileName } = portfolio;
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-cta">
-          <Link href="/gallery" className="footer-enter">Enter the <i className="outline">gallery</i><b aria-hidden="true">→</b></Link>
+          <Link href="/gallery" className="footer-enter">See all <i className="outline">projects</i></Link>
           <div className="footer-actions">
-            <a href={cvUrl} className="pill pill-solid">Download CV</a>
+            <a href={cvUrl} download={cvFileName} className="pill pill-solid">Download CV</a>
             <a href={`mailto:${contact.email}`} className="pill">Start a conversation <span aria-hidden="true">↗</span></a>
           </div>
         </div>

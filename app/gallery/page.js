@@ -1,20 +1,17 @@
-import Gallery from '@/components/gallery/Gallery';
-import WorkIndex from '@/components/gallery/WorkIndex';
+import GalleryView from '@/components/gallery/GalleryView';
 import SiteFooter from '@/components/site/SiteFooter';
-import { getCardGroups, workCount } from '@/lib/works.mjs';
+import { getCards, getHalls } from '@/lib/works.mjs';
 
 export const metadata = {
-  title: 'The Collected Works — Omar A. Saeed',
-  description: 'Digital systems, websites and experiments by Omar A. Saeed, hung as a gallery in four halls.',
+  title: 'Projects · Omar A. Saeed',
+  description: 'Systems, websites, apps and experiments by Omar A. Saeed, Odoo and full stack web developer.',
 };
 
 export default function GalleryPage() {
-  const groups = getCardGroups();
   return (
     <>
       <main id="main">
-        <Gallery groups={groups} total={workCount()} />
-        <WorkIndex groups={groups} />
+        <GalleryView cards={getCards()} halls={getHalls()} />
       </main>
       <SiteFooter />
     </>
