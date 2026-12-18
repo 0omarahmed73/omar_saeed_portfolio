@@ -152,9 +152,11 @@
       "JavaScript"
     ],
     "role": "",
-    "summary": "Three standalone Odoo 19 modules: SPA-style website navigation, a branded website splash screen, and upsell suggestions in Point of Sale.",
-    "description": "Three standalone Odoo 19 modules. Website Lean adds fast, SEO-safe single-page navigation to Odoo websites and is published as an Odoo App Store module. Website Splash Screen shows a branded splash on the website homepage using the site's own logo and theme colours. POS Smart Upsell suggests add-on products to the cashier inside Odoo Point of Sale.",
-    "links": {},
+    "summary": "Three Odoo 19 modules published on the Odoo App Store: SPA-style website navigation, a branded website splash screen, and upsell suggestions in Point of Sale.",
+    "description": "Three standalone Odoo 19 modules, all published on the Odoo App Store. Website Lean adds fast, SEO-safe single-page navigation to Odoo websites Website Splash Screen shows a branded splash on the website homepage using the site's own logo and theme colours. POS Smart Upsell suggests add-on products to the cashier inside Odoo Point of Sale.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/browse?author=Omar%20A.%20Saeed"
+    },
     "frame": "normal",
     "images": []
   },
@@ -274,6 +276,29 @@
     "images": [
       "/works/sarmad/cover.webp"
     ]
+  },
+  {
+    "slug": "arwa-art",
+    "hall": "web",
+    "title": "Arwa Art",
+    "titleAr": "أروى",
+    "year": null,
+    "client": "Portrait artist Arwa Ahmed Saeed",
+    "medium": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GSAP",
+      "Arabic / English"
+    ],
+    "role": "",
+    "summary": "A bilingual portfolio site for a coloured-pencil portrait artist, with a filterable gallery of 29 drawings.",
+    "description": "A portfolio website for Arwa Ahmed Saeed, a portrait artist who works in coloured pencil, graphite and oil. It shows 29 drawings from 2021 to 2025 in a filterable gallery with a lightbox, a then-and-now timeline of her progress, and contact cards. The site works in English and Arabic and remembers the chosen language.",
+    "links": {
+      "live": "https://arwa-art.vercel.app/"
+    },
+    "frame": "normal",
+    "images": []
   },
   {
     "slug": "taif",
@@ -510,6 +535,52 @@
     "description": "A bilingual (Arabic and English) browser game where Mishmish the cat runs across city rooftops collecting coins, while a dhikr counter fills as you play. Installable as a PWA, with a full-screen landscape mode on phones and saved progress.",
     "links": {
       "live": "https://mishmish-lanterns.vercel.app/"
+    },
+    "frame": "normal",
+    "images": []
+  },
+  {
+    "slug": "detective-game",
+    "hall": "workshop",
+    "title": "The Detective",
+    "titleAr": "المحقق",
+    "year": null,
+    "client": "Browser game",
+    "medium": [
+      "TypeScript",
+      "Vite",
+      "ink",
+      "PWA",
+      "Arabic RTL"
+    ],
+    "role": "",
+    "summary": "A comic-style Arabic detective game where you read clues, question neighbours and decide who did it. Two cases so far, more on the way.",
+    "description": "A comic-style detective game in Egyptian Arabic, told in illustrated pages with branching choices written in ink. Case one, «الوش المسروق», is a painting stolen before dawn from an old downtown building whose residents are not all human. Case two, «الأمانة», follows a pocket watch from a shop where everything sold comes back to the shelf at night. Your choices in one case carry into the next. It installs as a PWA, and more cases are coming.",
+    "links": {
+      "live": "https://detective-game-vert.vercel.app/"
+    },
+    "frame": "large",
+    "images": []
+  },
+  {
+    "slug": "egg-tale",
+    "hall": "workshop",
+    "title": "An Egg's Tale",
+    "titleAr": "حكاية بيضة",
+    "year": null,
+    "client": "Interactive children's book",
+    "medium": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Audio",
+      "Arabic RTL"
+    ],
+    "role": "Design and build",
+    "summary": "An interactive Arabic version of a children's picture book about animals that hatch from eggs, with read-aloud audio and a quiz.",
+    "description": "An interactive Arabic version of the picture book «أبناء البيضة» (by Patricia Gray, translated by Shafiq Mahdi, illustrated by Musaddaq Al-Habib). The child hatches an egg to start, then travels through ten coloured eggs: guess whose egg it is, watch it crack, and read the animal's story from the original pages with read-aloud audio. It ends with a comparison and a ten-question quiz.",
+    "links": {
+      "live": "https://egg-children.vercel.app/"
     },
     "frame": "normal",
     "images": []
