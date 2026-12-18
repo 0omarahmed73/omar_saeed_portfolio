@@ -20,13 +20,13 @@ Done, checked in the browser (1920×1080, 1024×768, 516 wide, 375×812), `npm t
 - **Work page:** frame removed, cover large, facts box, previous/next.
 - **Content:** new Etatwir screenshots from the live site (cover + view-1..3, taken 2026-12-18 at 1440×900, instructors section skipped because it shows people). New CV at `public/cv.pdf` (from Omar's "Odoo Developer CV"), `cvUrl` is `/cv.pdf`; top bar opens it in a new tab, footer and ⌘K download it. Experience line renamed to "Odoo Frontend Technical Consultant Onboarding (FTCO)", as on the CV (`content/portfolio.json`).
 
-Branch `claude/night-sky-showcase` is pushed and open as PR #5: https://github.com/0omarahmed73/omar_saeed_portfolio/pull/5 (not merged). The museum full screen and touch controller are on branch `claude/museum-controller`, open as a second PR stacked on PR #5 (base `claude/night-sky-showcase`): merge #5 first, then point the second PR at `main` if GitHub has not done it. `.claude/launch.json` (local preview config) is left untracked on purpose.
+PR #5 (night sky showcase) is merged into `main`. The museum full screen and touch controller are on branch `claude/museum-controller`, open as PR #6 into `main`: https://github.com/0omarahmed73/omar_saeed_portfolio/pull/6. `.claude/launch.json` (local preview config) is left untracked on purpose.
 
 ## Next steps
 
 1. Omar tries the museum controller and full screen on a real phone (Android and iPhone); tune stick speed (`WALK_SPEED` in `Museum.js`) and turn angle (`turn * 0.95` in `museum-scene.js`) if needed.
 2. Final unslop read of all visible copy; check `/gallery?view=museum` at 375×812 once more.
-3. Omar reviews and merges PR #5 into `main`.
+3. Omar reviews and merges PR #6 into `main`.
 
 ## Decisions and gotchas
 
@@ -52,4 +52,4 @@ Etatwir screenshots were taken with the cached Playwright Chromium (`~/.cache/ms
 
 ## Last updated
 
-2026-12-18: museum full screen, icon exit and touch controller pushed on `claude/museum-controller` as a PR stacked on #5.
+2026-12-18: PR #5 merged; museum full screen, icon exit and touch controller open as PR #6.
