@@ -139,6 +139,26 @@
     "images": []
   },
   {
+    "slug": "odoo-19-apps",
+    "hall": "systems",
+    "title": "Odoo 19 Apps",
+    "titleAr": "",
+    "year": null,
+    "client": "Own Odoo modules",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "OWL",
+      "JavaScript"
+    ],
+    "role": "",
+    "summary": "Three standalone Odoo 19 modules: SPA-style website navigation, a branded website splash screen, and upsell suggestions in Point of Sale.",
+    "description": "Three standalone Odoo 19 modules. Website Lean adds fast, SEO-safe single-page navigation to Odoo websites and is published as an Odoo App Store module. Website Splash Screen shows a branded splash on the website homepage using the site's own logo and theme colours. POS Smart Upsell suggests add-on products to the cashier inside Odoo Point of Sale.",
+    "links": {},
+    "frame": "normal",
+    "images": []
+  },
+  {
     "slug": "etatwir",
     "hall": "web",
     "title": "Etatwir E-learning Platform",
@@ -378,6 +398,99 @@
     "images": [
       "/works/uns/cover.webp"
     ]
+  },
+  {
+    "slug": "mushaf-al-hafiz",
+    "hall": "workshop",
+    "title": "Mushaf al-Hafiz",
+    "titleAr": "مصحف الحافظ",
+    "year": null,
+    "client": "Android app",
+    "medium": [
+      "Flutter",
+      "Dart",
+      "Arabic RTL",
+      "Offline"
+    ],
+    "role": "",
+    "summary": "A free, offline Quran reader for Android that shows the Madinah Mushaf exactly as printed, with a daily wird, bookmarks and a spelling-tolerant search.",
+    "description": "A free, non-commercial Quran reader for Android: the Madinah Mushaf, 604 pages of 15 lines each, laid out as in print. It opens straight on the page where you stopped and adds a daily wird tracker, bookmarks, Tafsir al-Sa'di, and a search that finds ayat typed without hamzas. Works fully offline, with no ads and no tracking.",
+    "links": {
+      "source": "https://github.com/0omarahmed73/mushaf-al-hafiz",
+      "apk": "https://github.com/0omarahmed73/mushaf-al-hafiz/releases/latest"
+    },
+    "frame": "large",
+    "images": []
+  },
+  {
+    "slug": "music-writer",
+    "hall": "workshop",
+    "title": "Music Writer",
+    "titleAr": "",
+    "year": null,
+    "client": "Desktop app for Linux",
+    "medium": [
+      "Electron",
+      "React",
+      "TypeScript",
+      "CodeMirror"
+    ],
+    "role": "",
+    "summary": "A local desktop studio for writing poems and songs, with offline rhyme and syllable tools and an optional AI companion.",
+    "description": "A local desktop studio for writing poems and songs. Pieces are saved as plain Markdown files with autosave and version snapshots. Offline word tools find perfect and slant rhymes, homophones and syllable counts, and an optional AI companion (through Claude Code, Codex or OpenCode) turns a brief into an outline or a first draft. Ships as a Debian package for Linux.",
+    "links": {
+      "source": "https://github.com/0omarahmed73/music-writer"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/music-writer/cover.webp"
+    ]
+  },
+  {
+    "slug": "color-theory",
+    "hall": "workshop",
+    "title": "Colour Theory, Simply",
+    "titleAr": "نظرية الألوان ببساطة",
+    "year": null,
+    "client": "Interactive explainer",
+    "medium": [
+      "HTML",
+      "GSAP",
+      "ScrollTrigger",
+      "Lenis"
+    ],
+    "role": "",
+    "summary": "An interactive, scroll-driven page that explains colour theory in Egyptian Arabic to someone who knows nothing about it.",
+    "description": "An interactive, scroll-driven page that explains colour theory in Egyptian Arabic to someone who knows nothing about it: hue, saturation and lightness, mixing paint versus light, the colour wheel and its harmonies, warm and cool, contrast, and the psychology of colour. A single HTML page built with GSAP, ScrollTrigger and Lenis.",
+    "links": {
+      "live": "https://color-theory-delta.vercel.app",
+      "source": "https://github.com/0omarahmed73/color-theory-ar"
+    },
+    "frame": "normal",
+    "images": []
+  },
+  {
+    "slug": "surat-al-kahf",
+    "hall": "workshop",
+    "title": "Surat al-Kahf: Four Stories, Four Trials",
+    "titleAr": "سورة الكهف · أربع قصص، أربع فتن",
+    "year": null,
+    "client": "Interactive story site",
+    "medium": [
+      "HTML",
+      "GSAP",
+      "ScrollTrigger",
+      "Arabic RTL"
+    ],
+    "role": "Design and build",
+    "summary": "An interactive site that shows how Surat al-Kahf is built on a narrative pattern of four stories and the four trials they teach about.",
+    "description": "An interactive site that shows how Surat al-Kahf is built on a narrative pattern, which makes it easier to memorise, and walks through its four stories and the four trials they teach about. Idea and content by Shams Ahmed; design and build by me. In Arabic, with an English version.",
+    "links": {
+      "live": "https://surat-al-kahf-zeta.vercel.app",
+      "source": "https://github.com/0omarahmed73/surat-al-kahf"
+    },
+    "frame": "normal",
+    "images": []
   },
   {
     "slug": "mashhad",
