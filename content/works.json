@@ -139,28 +139,6 @@
     "images": []
   },
   {
-    "slug": "odoo-19-apps",
-    "hall": "systems",
-    "title": "Odoo 19 Apps",
-    "titleAr": "",
-    "year": null,
-    "client": "Own Odoo modules",
-    "medium": [
-      "Python",
-      "Odoo 19",
-      "OWL",
-      "JavaScript"
-    ],
-    "role": "",
-    "summary": "Three Odoo 19 modules published on the Odoo App Store: SPA-style website navigation, a branded website splash screen, and upsell suggestions in Point of Sale.",
-    "description": "Three standalone Odoo 19 modules, all published on the Odoo App Store. Website Lean adds fast, SEO-safe single-page navigation to Odoo websites Website Splash Screen shows a branded splash on the website homepage using the site's own logo and theme colours. POS Smart Upsell suggests add-on products to the cashier inside Odoo Point of Sale.",
-    "links": {
-      "store": "https://apps.odoo.com/apps/modules/browse?author=Omar%20A.%20Saeed"
-    },
-    "frame": "normal",
-    "images": []
-  },
-  {
     "slug": "etatwir",
     "hall": "web",
     "title": "Etatwir E-learning Platform",
@@ -605,6 +583,86 @@
     "images": [
       "/works/mashhad/cover.webp",
       "/works/mashhad/splash.webp"
+    ]
+  },
+  {
+    "slug": "website-lean",
+    "hall": "odoo",
+    "title": "Fast Website Navigation",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "JavaScript",
+      "SCSS"
+    ],
+    "role": "",
+    "summary": "Makes an Odoo website feel like an app: pages change instantly without full reloads, and every URL stays a server-rendered page for SEO.",
+    "description": "A paid Odoo 19 module (website_lean) that makes the Odoo website feel like a single-page app without giving up SEO. Internal links load the next page in the background and swap only the content, so CSS and JavaScript are never downloaded or run again. Links are prefetched on hover, a loading bar in the theme colour shows progress, scroll position is restored on Back, and right-to-left is supported. Search engines still get full server-rendered pages, and SEO tags and analytics update on every page change. It also serves Odoo's CSS/JS bundles gzip-compressed: on an Odoo 19 demo shop a first visit dropped from 3.4 MB to 0.65 MB. eCommerce, blog, events, forms, portal and eLearning keep working.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/website_lean"
+    },
+    "frame": "large",
+    "images": [
+      "/works/website-lean/cover.webp",
+      "/works/website-lean/screenshot-settings.webp"
+    ]
+  },
+  {
+    "slug": "website-splash-screen",
+    "hall": "odoo",
+    "title": "Website Splash Screen",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "OWL",
+      "SCSS"
+    ],
+    "role": "",
+    "summary": "A branded splash screen for the Odoo website homepage that takes the site's own logo and theme colours, with 18 styles and a builder.",
+    "description": "A free Odoo 19 module that shows a branded splash screen when visitors open the website homepage. Nothing to upload: it uses the logo set on the website and the primary and secondary colours of its theme, so changing the theme changes the splash. It comes with 18 ready-made styles (10 general, 8 made for an industry such as furniture, restaurant, e-learning or real estate) and a builder to compose your own from a background, a logo animation, a loader and an exit. You choose whether it shows once per session or on every load, how it leaves and how long it stays, with a live preview in the website settings. Text can be translated per language and the layout supports right-to-left.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/website_splash_screen"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/website-splash-screen/cover.webp",
+      "/works/website-splash-screen/custom.webp",
+      "/works/website-splash-screen/rtl.webp",
+      "/works/website-splash-screen/mobile.webp"
+    ]
+  },
+  {
+    "slug": "pos-smart-upsell",
+    "hall": "odoo",
+    "title": "POS Smart Upsell",
+    "titleAr": "",
+    "year": 2026,
+    "client": "Odoo App Store",
+    "medium": [
+      "Python",
+      "Odoo 19",
+      "OWL",
+      "Point of Sale"
+    ],
+    "role": "",
+    "summary": "Suggests products frequently bought together right at the till, learned from the shop's own Point of Sale orders, with a report on the revenue they bring.",
+    "description": "An Odoo 19 Point of Sale module for Community and Enterprise. It reads the shop's paid POS orders, finds products that are often bought together (at least 5 orders and more often than chance, over the last 90 days by default) and shows the best matches to the cashier while the order is being built. One tap adds a suggestion. Managers can pin a product to always be suggested with another product or a whole category, or block a suggestion, per point of sale, so a new shop with no history can start with rules. Refunds, tips, discounts and combo components are ignored. An Upsell Performance report shows the revenue and acceptance rate of the suggestions.",
+    "links": {
+      "store": "https://apps.odoo.com/apps/modules/19.0/pos_smart_upsell"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/pos-smart-upsell/cover.webp",
+      "/works/pos-smart-upsell/strip.webp",
+      "/works/pos-smart-upsell/prompt.webp",
+      "/works/pos-smart-upsell/rules.webp",
+      "/works/pos-smart-upsell/report.webp"
     ]
   }
 ]
