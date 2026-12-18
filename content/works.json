@@ -17,6 +17,7 @@
     "description": "Contributed to a full internal operations system covering maintenance and hospitality, including Figma-based kitchen and kiosk interfaces, a POS-style Odoo app, mobile APIs and real-time Firebase notifications.",
     "links": {},
     "frame": "large",
+    "featured": true,
     "images": [
       "/works/moc/cover.webp"
     ]
@@ -169,8 +170,12 @@
       "live": "https://www.etatwir.com/"
     },
     "frame": "large",
+    "featured": true,
     "images": [
-      "/works/etatwir/cover.webp"
+      "/works/etatwir/cover.webp",
+      "/works/etatwir/view-1.webp",
+      "/works/etatwir/view-2.webp",
+      "/works/etatwir/view-3.webp"
     ]
   },
   {
@@ -341,6 +346,7 @@
       "source": "https://github.com/0omarahmed73/TaifVisual"
     },
     "frame": "large",
+    "featured": true,
     "images": [
       "/works/taif/cover.webp",
       "/works/taif/showcase.webp",
@@ -366,6 +372,7 @@
       "source": "https://github.com/0omarahmed73/WASHIJ"
     },
     "frame": "large",
+    "featured": true,
     "images": [
       "/works/washij/cover.webp"
     ]
@@ -469,6 +476,7 @@
       "apk": "https://github.com/0omarahmed73/mushaf-al-hafiz/releases/latest"
     },
     "frame": "large",
+    "featured": true,
     "images": [
       "/works/mushaf-al-hafiz/cover.webp",
       "/works/mushaf-al-hafiz/screens.webp"
@@ -704,6 +712,7 @@
       "store": "https://apps.odoo.com/apps/modules/19.0/website_lean"
     },
     "frame": "large",
+    "featured": true,
     "images": [
       "/works/website-lean/cover.webp",
       "/works/website-lean/screenshot-settings.webp"
