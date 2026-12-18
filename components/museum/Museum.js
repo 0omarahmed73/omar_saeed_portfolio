@@ -14,6 +14,8 @@ const session = () => { try { return window.sessionStorage; } catch { return nul
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const WALK_SPEED = 2.6; // corridor units per second with the stick pushed all the way
+const TURN_SPEED = 1.5; // radians per second with the stick pushed all the way sideways (eased: a light push turns slowly)
+const MAX_YAW = 1.4;    // keep in step with museum-scene.js
 const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
 
 // The museum view: a tall section whose scroll walks a three.js corridor pinned in a sticky stage.
@@ -26,7 +28,7 @@ export default function Museum({ works, halls, hall, onExit }) {
   const tip = useRef(null);
   const api = useRef({ scene: null, wake: () => {}, restored: false, report: () => {} });
   // walk.p is where we stand while the museum drives itself (full screen, or the stick is held); stick is the touch stick.
-  const walk = useRef({ p: 0, target: 0, span: 1, full: false });
+  const walk = useRef({ p: 0, target: 0, span: 1, full: false, yaw: 0 });
   const stick = useRef({ x: 0, y: 0, active: false });
   const swipe = useRef({ id: null, y: 0, from: 0, moved: false });
   const [ready, setReady] = useState(false);
@@ -55,6 +57,8 @@ export default function Museum({ works, halls, hall, onExit }) {
       last = now;
       const w = walk.current, st = stick.current;
       let busy = false;
+      // Sideways on the stick turns the view, and it stays turned when you let go (like a game's look stick).
+      if (st.active && st.x) { w.yaw = Math.max(-MAX_YAW, Math.min(MAX_YAW, w.yaw + st.x * Math.abs(st.x) * TURN_SPEED * dt)); scene.setYaw(w.yaw); }
       if (w.full || st.active) {
         if (st.active && st.y) w.target = clamp01(w.target - (st.y * WALK_SPEED * dt) / scene.walkLength);
         w.p = w.full ? damp(w.p, w.target, 9, dt) : w.target;
@@ -116,7 +120,7 @@ export default function Museum({ works, halls, hall, onExit }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The frame the visitor stands at (the nearest spot on the walk) and, while the stick turns the head, the frame they face.
+  // The frame the visitor stands at (the nearest spot on the walk) and, once the view is turned toward a wall, the frame they face.
   api.current.report = (p) => {
     const scene = api.current.scene;
     if (!scene) return;
@@ -127,7 +131,7 @@ export default function Museum({ works, halls, hall, onExit }) {
     setCurrent(best);
     setWalkedTo(p);
     if (p > 0.004) setWalked(true);
-    setAim(touch && Math.abs(stick.current.x) > 0.25 ? scene.facing()?.slug ?? null : null);
+    setAim(touch && Math.abs(walk.current.yaw) > 0.3 ? scene.facing()?.slug ?? null : null);
   };
 
   // Walk to a spot: glide there in full screen, scroll the page there otherwise.
@@ -237,7 +241,6 @@ export default function Museum({ works, halls, hall, onExit }) {
     const st = stick.current, w = walk.current;
     if (held && !st.active && !w.full) w.p = w.target = progress();
     st.active = held; st.x = x; st.y = y;
-    api.current.scene?.setTurn(held ? x : 0);
     if (held) setWalked(true);
     api.current.wake();
   };
@@ -266,7 +269,8 @@ export default function Museum({ works, halls, hall, onExit }) {
       return;
     }
     const p = point(e);
-    scene.setPointer((p.x / p.w) * 2 - 1, (p.y / p.h) * 2 - 1);
+    // On the touch layout the stick does the looking; a mouse there (an emulator, a touch laptop) must not fight it.
+    if (!touch) scene.setPointer((p.x / p.w) * 2 - 1, (p.y / p.h) * 2 - 1);
     const hit = scene.pick((p.x / p.w) * 2 - 1, -(p.y / p.h) * 2 + 1);
     const t = tip.current;
     if (hit) {
@@ -276,6 +280,12 @@ export default function Museum({ works, halls, hall, onExit }) {
     }
     t.style.opacity = hit ? 1 : 0;
     stage.current.style.cursor = hit ? 'pointer' : '';
+    api.current.wake();
+  };
+  // The mouse left the museum: look straight down the hall again.
+  const onLeave = () => {
+    tip.current.style.opacity = 0;
+    api.current.scene?.setPointer(0, 0);
     api.current.wake();
   };
   const remember = () => {
@@ -300,7 +310,14 @@ export default function Museum({ works, halls, hall, onExit }) {
 
   const work = (aim && works.find((w) => w.slug === aim)) || works[current];
   const counts = halls.map((h) => ({ h, n: works.filter((w) => w.hall === h.id).length })).filter((x) => x.n);
+  // Look straight down the hall again (double-tap on the stick, or before jumping to the next hall).
+  const lookAhead = () => {
+    walk.current.yaw = 0;
+    api.current.scene?.setYaw(0);
+    api.current.wake();
+  };
   const nextHall = () => {
+    lookAhead();
     const ids = counts.map((c) => c.h.id);
     goHall(ids[(ids.indexOf(work.hall) + 1) % ids.length]);
   };
@@ -308,7 +325,7 @@ export default function Museum({ works, halls, hall, onExit }) {
 
   return (
     <section ref={section} className={s.museum} data-museum style={{ '--n': works.length }} aria-label="Museum: every project framed along a corridor">
-      <div ref={stage} className={`${s.stage} ${full ? s.full : ''} ${touch ? s.touch : ''}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={() => { tip.current.style.opacity = 0; }} onClick={onClick}>
+      <div ref={stage} className={`${s.stage} ${full ? s.full : ''} ${touch ? s.touch : ''}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onClick={onClick}>
         <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
         <div ref={tip} className={s.tip} aria-hidden="true"><b /><span /></div>
         {!ready && <p className={s.status}>Lighting the hall…</p>}
@@ -324,7 +341,7 @@ export default function Museum({ works, halls, hall, onExit }) {
             </svg>
           </button>
         )}
-        {ready && <p className={`${s.hint} ${walked ? s.gone : ''}`} aria-hidden="true">{touch ? 'Push the stick to walk and turn. Tap a frame to open it.' : 'Scroll or use the arrows to walk. Click a frame to open it.'}</p>}
+        {ready && <p className={`${s.hint} ${walked ? s.gone : ''}`} aria-hidden="true">{touch ? 'Push the stick to walk and turn. Double-tap it to look down the hall.' : 'Scroll or use the arrows to walk. Click a frame to open it.'}</p>}
         {ready && touch && (
           <>
             <div className={s.hud} aria-live="polite">
@@ -332,7 +349,7 @@ export default function Museum({ works, halls, hall, onExit }) {
               <b className={s.hudTitle}>{work.title}</b>
               <i className={s.track} aria-hidden="true"><b style={{ transform: `scaleX(${walkedTo})` }} /></i>
             </div>
-            <TouchPad onStick={onStick} onOpen={() => open(work)} onNextHall={nextHall} openLabel={work.title} />
+            <TouchPad onStick={onStick} onLookAhead={lookAhead} onOpen={() => open(work)} onNextHall={nextHall} openLabel={work.title} />
           </>
         )}
         {ready && !touch && (
