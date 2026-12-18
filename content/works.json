@@ -276,7 +276,36 @@
       "live": "https://arwa-art.vercel.app/"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/arwa-art/cover.webp",
+      "/works/arwa-art/view-1.webp"
+    ]
+  },
+  {
+    "slug": "etatwir-app",
+    "hall": "web",
+    "title": "eTatwir App Redesign",
+    "titleAr": "تحديث تطبيق إي-تطوير",
+    "year": 2026,
+    "client": "eTatwir e-learning app",
+    "medium": [
+      "Mobile app",
+      "UI design",
+      "Branding",
+      "Arabic RTL"
+    ],
+    "role": "Took part in the full identity refresh",
+    "summary": "A full identity refresh of the eTatwir training app on Google Play: new icon and splash, clearer navigation, Arabic-first course cards, search, subscriptions and trainer pages.",
+    "description": "A full refresh of the look and identity of the eTatwir mobile app, the Google Play companion to the eTatwir e-learning platform. The app got a new icon built from the logo symbol on the brand colour, a notification icon, and a splash screen that matches the website in Arabic and English. Cairo became the typeface across the app, the bottom bar shows a label under every icon, and categories use calm colours. On the home page each section is framed, the cart sits next to notifications, and course and package names appear in Arabic on two lines with durations in proper Arabic. A new search page lists every course with category and price filters, subscriptions show all their features with instant switching between plans, trainers get readable bios and their own cards, and learner reviews play as video. Forms, empty states, support and about pages were unified too.",
+    "links": {
+      "play": "https://play.google.com/store/apps/details?id=com.etatwir.etatwir"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/etatwir-app/cover.webp",
+      "/works/etatwir-app/screens-1.webp",
+      "/works/etatwir-app/screens-2.webp"
+    ]
   },
   {
     "slug": "taif",
@@ -419,11 +448,15 @@
     "summary": "A free, offline Quran reader for Android that shows the Madinah Mushaf exactly as printed, with a daily wird, bookmarks and a spelling-tolerant search.",
     "description": "A free, non-commercial Quran reader for Android: the Madinah Mushaf, 604 pages of 15 lines each, laid out as in print. It opens straight on the page where you stopped and adds a daily wird tracker, bookmarks, Tafsir al-Sa'di, and a search that finds ayat typed without hamzas. Works fully offline, with no ads and no tracking.",
     "links": {
+      "play": "https://play.google.com/store/apps/details?id=app.hafiz.mushaf",
       "source": "https://github.com/0omarahmed73/mushaf-al-hafiz",
       "apk": "https://github.com/0omarahmed73/mushaf-al-hafiz/releases/latest"
     },
     "frame": "large",
-    "images": []
+    "images": [
+      "/works/mushaf-al-hafiz/cover.webp",
+      "/works/mushaf-al-hafiz/screens.webp"
+    ]
   },
   {
     "slug": "music-writer",
@@ -470,7 +503,10 @@
       "source": "https://github.com/0omarahmed73/color-theory-ar"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/color-theory/cover.webp",
+      "/works/color-theory/view-1.webp"
+    ]
   },
   {
     "slug": "surat-al-kahf",
@@ -493,7 +529,11 @@
       "source": "https://github.com/0omarahmed73/surat-al-kahf"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/surat-al-kahf/cover.webp",
+      "/works/surat-al-kahf/view-1.webp",
+      "/works/surat-al-kahf/view-2.webp"
+    ]
   },
   {
     "slug": "mishmish-lanterns",
@@ -515,7 +555,10 @@
       "live": "https://mishmish-lanterns.vercel.app/"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/mishmish-lanterns/cover.webp",
+      "/works/mishmish-lanterns/view-1.webp"
+    ]
   },
   {
     "slug": "detective-game",
@@ -538,7 +581,11 @@
       "live": "https://detective-game-vert.vercel.app/"
     },
     "frame": "large",
-    "images": []
+    "images": [
+      "/works/detective-game/cover.webp",
+      "/works/detective-game/view-1.webp",
+      "/works/detective-game/view-2.webp"
+    ]
   },
   {
     "slug": "egg-tale",
@@ -561,7 +608,38 @@
       "live": "https://egg-children.vercel.app/"
     },
     "frame": "normal",
-    "images": []
+    "images": [
+      "/works/egg-tale/cover.webp",
+      "/works/egg-tale/view-1.webp"
+    ]
+  },
+  {
+    "slug": "badr-film",
+    "hall": "workshop",
+    "title": "Badr: An Interactive Film",
+    "titleAr": "غزوة بدر",
+    "year": 2026,
+    "client": "Interactive short film",
+    "medium": [
+      "Three.js",
+      "JavaScript",
+      "Web Audio",
+      "Arabic RTL"
+    ],
+    "role": "",
+    "summary": "A short interactive film, about six minutes long, on the Battle of Badr: from the caravan to the Day of the Criterion, with Arabic voice-over and sound effects.",
+    "description": "A short interactive film in the browser, about six minutes long, that tells the story of the Battle of Badr in Ramadan of the second year of the Hijra: some three hundred men who set out after a caravan and found an army three times their size. Animated maps and a 3D desert built with Three.js carry the story, with Arabic voice-over, narration captions and sound effects. The film moves on with the narration; it can be paused, skipped forward or stepped back. The armies are drawn as abstract symbols and no people are depicted. A narrated children's version can also be downloaded as a video.",
+    "links": {
+      "live": "https://badr-film.vercel.app",
+      "source": "https://github.com/0omarahmed73/badr-film"
+    },
+    "frame": "normal",
+    "images": [
+      "/works/badr-film/cover.webp",
+      "/works/badr-film/view-1.webp",
+      "/works/badr-film/view-2.webp",
+      "/works/badr-film/view-3.webp"
+    ]
   },
   {
     "slug": "mashhad",
